@@ -1,0 +1,32 @@
+{
+  "source": "EnergyIQ MVP baseline derived from Pakistan city solar potential assumptions. Replace with NASA POWER/PVGIS trained model outputs in Phase 4 ML upgrade.",
+  "performance_ratio": 0.78,
+  "default_peak_sun_hours": 5.2,
+  "monthly_seasonality": [
+    { "month": "Jan", "factor": 0.78 },
+    { "month": "Feb", "factor": 0.86 },
+    { "month": "Mar", "factor": 1.02 },
+    { "month": "Apr", "factor": 1.1 },
+    { "month": "May", "factor": 1.15 },
+    { "month": "Jun", "factor": 1.12 },
+    { "month": "Jul", "factor": 1.04 },
+    { "month": "Aug", "factor": 1.02 },
+    { "month": "Sep", "factor": 1.03 },
+    { "month": "Oct", "factor": 0.98 },
+    { "month": "Nov", "factor": 0.85 },
+    { "month": "Dec", "factor": 0.75 }
+  ],
+  "city_peak_sun_hours": {
+    "Lahore": 5.1,
+    "Karachi": 5.4,
+    "Islamabad": 5.0,
+    "Rawalpindi": 5.0,
+    "Faisalabad": 5.2,
+    "Multan": 5.6,
+    "Peshawar": 5.2,
+    "Quetta": 5.8,
+    "Hyderabad": 5.6,
+    "Abbottabad": 4.8,
+    "Gwadar": 5.7
+  }
+}

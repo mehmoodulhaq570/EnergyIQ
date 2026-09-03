@@ -1,0 +1,28 @@
+{
+  "customer_type": "commercial",
+  "currency": "PKR",
+  "status": "official_base_tariff",
+  "source": "IESCO Tariff Guide, S.R.O No. 279(I)/2026, February 2026",
+  "source_url": "https://www.iesco.com.pk/tariff-guide",
+  "effective_period": "2026",
+  "calculation_method": "flat_rate_plus_fixed_charge",
+  "notes": [
+    "Base tariff only. Fuel price adjustment, quarterly tariff adjustment, GST, TV fee, meter rent, and other bill line items are not included yet.",
+    "MVP maps small_business to commercial sanctioned load up to 5 kW."
+  ],
+  "slabs": [
+    {
+      "category": "commercial",
+      "label": "Sanctioned load up to 5 kW",
+      "min_units": 0,
+      "max_units": null,
+      "fixed_charge_pkr": 1000,
+      "rate_pkr_per_kwh": 37.44
+    }
+  ],
+  "tou": {
+    "fixed_charge_pkr_per_kw_month": 1250,
+    "peak_rate_pkr_per_kwh": 43.82,
+    "off_peak_rate_pkr_per_kwh": 35.15
+  }
+}

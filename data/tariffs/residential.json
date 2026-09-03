@@ -1,0 +1,116 @@
+{
+  "customer_type": "residential",
+  "currency": "PKR",
+  "status": "official_base_tariff",
+  "source": "IESCO Tariff Guide, S.R.O No. 279(I)/2026, February 2026",
+  "source_url": "https://www.iesco.com.pk/tariff-guide",
+  "effective_period": "2026",
+  "calculation_method": "single_applicable_slab_plus_fixed_charge",
+  "notes": [
+    "Base tariff only. Fuel price adjustment, quarterly tariff adjustment, GST, TV fee, meter rent, and other bill line items are not included yet.",
+    "Protected consumers are normally determined by recent consumption history. MVP defaults to protected only when monthly units are 200 or below unless explicitly overridden.",
+    "For unprotected residential consumers, the applicable slab rate is applied to all units in this MVP calculator."
+  ],
+  "minimum_monthly_customer_charge": {
+    "single_phase": 75,
+    "three_phase": 150
+  },
+  "slabs": [
+    {
+      "category": "protected_lifeline",
+      "label": "Up to 50 Units - Life Line",
+      "min_units": 0,
+      "max_units": 50,
+      "fixed_charge_pkr": 0,
+      "rate_pkr_per_kwh": 3.95
+    },
+    {
+      "category": "protected_lifeline",
+      "label": "01-100 Units - Life Line",
+      "min_units": 51,
+      "max_units": 100,
+      "fixed_charge_pkr": 0,
+      "rate_pkr_per_kwh": 7.74
+    },
+    {
+      "category": "protected",
+      "label": "001-100 Units",
+      "min_units": 0,
+      "max_units": 100,
+      "fixed_charge_pkr": 200,
+      "rate_pkr_per_kwh": 10.54
+    },
+    {
+      "category": "protected",
+      "label": "101-200 Units",
+      "min_units": 101,
+      "max_units": 200,
+      "fixed_charge_pkr": 300,
+      "rate_pkr_per_kwh": 13.01
+    },
+    {
+      "category": "unprotected",
+      "label": "1-100 Units",
+      "min_units": 0,
+      "max_units": 100,
+      "fixed_charge_pkr": 275,
+      "rate_pkr_per_kwh": 22.44
+    },
+    {
+      "category": "unprotected",
+      "label": "101-200 Units",
+      "min_units": 101,
+      "max_units": 200,
+      "fixed_charge_pkr": 300,
+      "rate_pkr_per_kwh": 28.91
+    },
+    {
+      "category": "unprotected",
+      "label": "201-300 Units",
+      "min_units": 201,
+      "max_units": 300,
+      "fixed_charge_pkr": 350,
+      "rate_pkr_per_kwh": 33.1
+    },
+    {
+      "category": "unprotected",
+      "label": "301-400 Units",
+      "min_units": 301,
+      "max_units": 400,
+      "fixed_charge_pkr": 400,
+      "rate_pkr_per_kwh": 36.46
+    },
+    {
+      "category": "unprotected",
+      "label": "401-500 Units",
+      "min_units": 401,
+      "max_units": 500,
+      "fixed_charge_pkr": 500,
+      "rate_pkr_per_kwh": 38.95
+    },
+    {
+      "category": "unprotected",
+      "label": "501-600 Units",
+      "min_units": 501,
+      "max_units": 600,
+      "fixed_charge_pkr": 675,
+      "rate_pkr_per_kwh": 40.22
+    },
+    {
+      "category": "unprotected",
+      "label": "601-700 Units",
+      "min_units": 601,
+      "max_units": 700,
+      "fixed_charge_pkr": 675,
+      "rate_pkr_per_kwh": 41.85
+    },
+    {
+      "category": "unprotected",
+      "label": "Above 700 Units",
+      "min_units": 701,
+      "max_units": null,
+      "fixed_charge_pkr": 675,
+      "rate_pkr_per_kwh": 47.2
+    }
+  ]
+}

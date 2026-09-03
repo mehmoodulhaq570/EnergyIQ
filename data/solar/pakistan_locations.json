@@ -1,0 +1,13 @@
+[
+  { "city": "Lahore", "province": "Punjab", "latitude": 31.5204, "longitude": 74.3587 },
+  { "city": "Karachi", "province": "Sindh", "latitude": 24.8607, "longitude": 67.0011 },
+  { "city": "Islamabad", "province": "Islamabad Capital Territory", "latitude": 33.6844, "longitude": 73.0479 },
+  { "city": "Rawalpindi", "province": "Punjab", "latitude": 33.5651, "longitude": 73.0169 },
+  { "city": "Faisalabad", "province": "Punjab", "latitude": 31.4504, "longitude": 73.1350 },
+  { "city": "Multan", "province": "Punjab", "latitude": 30.1575, "longitude": 71.5249 },
+  { "city": "Peshawar", "province": "Khyber Pakhtunkhwa", "latitude": 34.0151, "longitude": 71.5249 },
+  { "city": "Quetta", "province": "Balochistan", "latitude": 30.1798, "longitude": 66.9750 },
+  { "city": "Hyderabad", "province": "Sindh", "latitude": 25.3960, "longitude": 68.3578 },
+  { "city": "Abbottabad", "province": "Khyber Pakhtunkhwa", "latitude": 34.1688, "longitude": 73.2215 },
+  { "city": "Gwadar", "province": "Balochistan", "latitude": 25.1264, "longitude": 62.3225 }
+]

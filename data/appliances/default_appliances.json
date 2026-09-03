@@ -1,0 +1,107 @@
+[
+  {
+    "key": "air_conditioner",
+    "name": "Air Conditioner",
+    "default_power_w": 1500,
+    "typical_hours_per_day": 8,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "fan",
+    "name": "Fan",
+    "default_power_w": 75,
+    "typical_hours_per_day": 10,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "desert_cooler",
+    "name": "Desert Cooler",
+    "default_power_w": 250,
+    "typical_hours_per_day": 10,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "refrigerator",
+    "name": "Refrigerator",
+    "default_power_w": 200,
+    "typical_hours_per_day": 24,
+    "efficiency_factor": 0.35
+  },
+  {
+    "key": "deep_freezer",
+    "name": "Deep Freezer",
+    "default_power_w": 250,
+    "typical_hours_per_day": 24,
+    "efficiency_factor": 0.40
+  },
+  {
+    "key": "television",
+    "name": "Television",
+    "default_power_w": 100,
+    "typical_hours_per_day": 5,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "washing_machine",
+    "name": "Washing Machine",
+    "default_power_w": 500,
+    "typical_hours_per_day": 1,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "iron",
+    "name": "Iron",
+    "default_power_w": 1200,
+    "typical_hours_per_day": 0.5,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "water_pump",
+    "name": "Water Pump",
+    "default_power_w": 750,
+    "typical_hours_per_day": 2,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "laptop",
+    "name": "Laptop",
+    "default_power_w": 65,
+    "typical_hours_per_day": 6,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "wifi_router",
+    "name": "WiFi Router",
+    "default_power_w": 15,
+    "typical_hours_per_day": 24,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "led_light",
+    "name": "LED Light",
+    "default_power_w": 12,
+    "typical_hours_per_day": 6,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "tube_light",
+    "name": "Tube Light",
+    "default_power_w": 40,
+    "typical_hours_per_day": 6,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "electric_kettle",
+    "name": "Electric Kettle",
+    "default_power_w": 1500,
+    "typical_hours_per_day": 0.3,
+    "efficiency_factor": 1.0
+  },
+  {
+    "key": "microwave",
+    "name": "Microwave Oven",
+    "default_power_w": 1000,
+    "typical_hours_per_day": 0.3,
+    "efficiency_factor": 1.0
+  }
+]
