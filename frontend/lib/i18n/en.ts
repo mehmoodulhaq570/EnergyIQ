@@ -239,6 +239,7 @@ export const en = {
       "Is net metering worth it for me?",
     ],
     provider: "Answered by {provider}",
+    builtIn: "EnergyIQ's built-in advisor",
     replaced: "The AI's answer was replaced because it used numbers EnergyIQ couldn't confirm.",
     tools: "Re-ran EnergyIQ's calculations",
   },

@@ -1,3 +1,5 @@
+[EnergyIQ](../README.md) › [Docs](README.md) › API reference
+
 # API contracts
 
 Base path `/api/v1`. The full, always-current schema is in `frontend/lib/openapi.json`

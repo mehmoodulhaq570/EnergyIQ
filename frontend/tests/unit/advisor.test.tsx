@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { AdvisorChat } from "@/components/advisor/chat";
+import { AdvisorChat, providerName } from "@/components/advisor/chat";
 
 import analysisJson from "../fixtures/analysis.json";
 import { renderWithProviders } from "../render";
@@ -11,6 +11,13 @@ const sse = (events: object[]) => events.map((e) => `data: ${JSON.stringify(e)}\
 
 describe("AdvisorChat", () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it("names providers for people", () => {
+    expect(providerName("fallback", "Built-in")).toBe("Built-in");
+    expect(providerName("gemini", "Built-in")).toBe("Gemini");
+    expect(providerName("qwen", "Built-in")).toBe("Qwen");
+    expect(providerName("other", "Built-in")).toBe("other");
+  });
 
   it("asks for a report first", () => {
     renderWithProviders(<AdvisorChat />);
@@ -35,6 +42,7 @@ describe("AdvisorChat", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect(screen.getByText("Checked answer.")).toBeInTheDocument());
     expect(screen.getByText(/answer was replaced/)).toBeInTheDocument();
+    expect(screen.getByText("Answered by EnergyIQ's built-in advisor")).toBeInTheDocument();
     expect(screen.getByText("Re-ran EnergyIQ's calculations")).toBeInTheDocument();
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.question).toBe("Why this size?");

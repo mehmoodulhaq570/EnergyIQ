@@ -1,3 +1,5 @@
+[EnergyIQ](../README.md) › [Docs](README.md) › Database
+
 # Supabase schema
 
 The schema is `supabase/migrations/001_init.sql`. Apply it in the Supabase SQL editor, or:

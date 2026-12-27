@@ -14,6 +14,15 @@ import { loadLatest } from "@/lib/storage";
 import type { AnalysisResponse } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+/** Human name for the provider id the backend reports. */
+export function providerName(id: string, builtIn: string): string {
+  const lower = id.toLowerCase();
+  if (lower === "fallback") return builtIn;
+  if (lower.startsWith("gemini")) return "Gemini";
+  if (lower.startsWith("qwen") || lower.includes("dashscope")) return "Qwen";
+  return id;
+}
+
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
@@ -134,7 +143,7 @@ export function AdvisorChat() {
                   )}
                   {m.role === "assistant" && !m.pending && (
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-                      {m.provider && <span>{t(dict.advisor.provider, { provider: m.provider })}</span>}
+                      {m.provider && <span>{t(dict.advisor.provider, { provider: providerName(m.provider, dict.advisor.builtIn) })}</span>}
                       {m.tools && m.tools.length > 0 && (
                         <Badge>
                           <Wrench aria-hidden className="me-1 h-3 w-3" />
