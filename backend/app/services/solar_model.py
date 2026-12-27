@@ -10,6 +10,7 @@ import math
 from functools import lru_cache
 from typing import Any
 
+from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.core.paths import MODEL_DIR
 
@@ -26,11 +27,14 @@ def load_bundle() -> dict[str, Any] | None:
         import joblib
 
         bundle = joblib.load(path)
-        logger.info("Loaded solar model %s", bundle.get("version"))
-        return bundle
     except Exception:
         logger.exception("Could not load solar model from %s; using the baseline", path)
         return None
+    if bundle.get("synthetic") and get_settings().environment == "production":
+        logger.error("Refusing to use synthetic solar model %s in production", bundle.get("version"))
+        return None
+    logger.info("Loaded solar model %s", bundle.get("version"))
+    return bundle
 
 
 def model_info() -> dict[str, Any]:

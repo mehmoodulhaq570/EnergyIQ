@@ -45,3 +45,4 @@ frontend/test-results/
 frontend/playwright-report/
 .coverage
 coverage.xml
+ml/reports/*_synthetic.*
