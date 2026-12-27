@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f6f1;
+  --surface: #ffffff;
+  --surface-muted: #f0efe8;
+  --foreground: #17201b;
+  --muted: #5d6b63;
+  --border: #dedcd2;
+  --primary: #0f6b45;
+  --primary-strong: #0a5235;
+  --primary-soft: #e3f1ea;
+  --sun: #e8a317;
+  --sun-soft: #fdf3dc;
+  --danger: #b42318;
+  --chart-1: #0f6b45;
+  --chart-2: #e8a317;
+  --chart-3: #3a7bd5;
+  --chart-4: #9a6dd7;
+  --chart-5: #d9534f;
+  --chart-grid: #e6e4da;
+}
+
+.dark {
+  --background: #0e1411;
+  --surface: #151d18;
+  --surface-muted: #1b251f;
+  --foreground: #e8efe9;
+  --muted: #9bab9f;
+  --border: #2a362f;
+  --primary: #35b27a;
+  --primary-strong: #4cc68e;
+  --primary-soft: #173326;
+  --sun: #f2b84b;
+  --sun-soft: #33280f;
+  --danger: #f97066;
+  --chart-1: #35b27a;
+  --chart-2: #f2b84b;
+  --chart-3: #6aa3f0;
+  --chart-4: #b796ec;
+  --chart-5: #f28b82;
+  --chart-grid: #26312a;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-urdu: var(--font-urdu-face);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html[lang="ur"] body {
+  font-family: var(--font-geist-sans), var(--font-urdu-face), serif;
+  line-height: 2;
+}
+html[lang="ur"] .num,
+html[lang="ur"] input,
+html[lang="ur"] .font-mono {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Numbers stay left-to-right inside Urdu text */
+.num {
+  unicode-bidi: isolate;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html,
+  html.dark {
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-muted: #f4f4f4;
+    --foreground: #000000;
+    --muted: #444444;
+    --border: #cccccc;
+    color-scheme: light;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  section,
+  .card {
+    break-inside: avoid;
+  }
+  body {
+    font-size: 11pt;
+  }
 }
