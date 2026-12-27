@@ -1,20 +1,32 @@
-# Supabase Schema Draft
+# Supabase schema
 
-Phase 1 will turn this draft into SQL migrations.
+The schema is `supabase/migrations/001_init.sql`. Apply it in the Supabase SQL editor, or:
 
-The first SQL draft is available in `docs/supabase-schema.sql`.
+```bash
+DATABASE_URL=postgresql://... python backend/run_schema.py
+python backend/seed_appliances.py   # needs SUPABASE_SERVICE_ROLE_KEY
+```
 
-## Tables
+| Table | What it holds |
+| --- | --- |
+| `appliances` | The appliance catalog (public read) |
+| `energy_profiles` | The inputs of each saved analysis (`input` keeps the full JSON) |
+| `energy_profile_appliances` | Appliance rows of a profile |
+| `analyses` | Saved results: headline columns for lists plus `request` and `result` JSON, optional `share_token` |
+| `chat_sessions`, `chat_messages` | Saved advisor conversations, linked to an analysis |
 
-- `users`: Supabase Auth user metadata extension if needed
-- `energy_profiles`: location, property type, known bill, known kWh, household/business attributes
-- `appliances`: appliance catalog with rated power, typical usage, and efficiency factors
-- `consumption_records`: calculated or user-provided kWh records
-- `predictions`: bill, consumption, and solar forecasts
-- `solar_recommendations`: system size, expected generation, savings, payback, ROI, CO2 avoided
-- `chat_sessions`: advisor sessions linked to users/profiles
-- `chat_messages`: user and advisor messages with structured context references
+## Security
 
-## Phase 1 Policy
+- Row-level security is on for every table. Users can only read and write rows whose
+  `user_id` is theirs; child rows check the parent's owner.
+- The backend uses the **anon key with the user's token** for every user request, so RLS
+  applies. The service-role key is only for admin scripts.
+- Shared links go through `get_shared_analysis(token)`, a `security definer` function
+  that returns one analysis's title, request and result for a matching token (at least 16
+  characters) and nothing else.
 
-Supabase credentials are intentionally not required for local Phase 1 development. The backend uses local JSON catalog files first, then these tables can be connected once the data contracts stabilize.
+## Auth settings
+
+In Supabase → Authentication: enable Email (magic link) and, if you want, Google. Add
+`https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for
+development) to the redirect URLs.

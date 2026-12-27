@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     # Abuse protection
     rate_limit_per_minute: int = 120
     advisor_rate_limit_per_minute: int = 20
+    # Number of reverse proxies (e.g. Nginx) in front of the app; 0 = direct.
+    trusted_proxy_count: int = 0
     max_request_bytes: int = 256_000
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")

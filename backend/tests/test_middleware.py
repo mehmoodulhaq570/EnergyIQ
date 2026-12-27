@@ -44,3 +44,25 @@ def test_unhandled_errors_hide_details(monkeypatch):
     response = TestClient(app, raise_server_exceptions=False).get("/api/v1/locations")
     assert response.status_code == 500
     assert "secret" not in response.text
+
+
+def _request(headers: dict[str, str], host: str = "10.0.0.5"):
+    from starlette.requests import Request
+
+    raw = [(k.lower().encode(), v.encode()) for k, v in headers.items()]
+    return Request({"type": "http", "headers": raw, "client": (host, 1234)})
+
+
+def test_client_ip_ignores_forwarded_header_without_trusted_proxy():
+    from app.core.middleware import client_ip
+
+    assert client_ip(_request({"X-Forwarded-For": "1.2.3.4"})) == "10.0.0.5"
+
+
+def test_client_ip_reads_from_the_right_behind_proxies():
+    from app.core.middleware import client_ip
+
+    spoofed = _request({"X-Forwarded-For": "6.6.6.6, 203.0.113.9"})
+    assert client_ip(spoofed, trusted_proxies=1) == "203.0.113.9"
+    assert client_ip(spoofed, trusted_proxies=2) == "6.6.6.6"
+    assert client_ip(_request({}), trusted_proxies=1) == "10.0.0.5"

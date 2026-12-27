@@ -32,11 +32,20 @@ class SlidingWindowLimiter:
 limiter = SlidingWindowLimiter()
 
 
-def client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+def client_ip(request: Request, trusted_proxies: int = 0) -> str:
+    """The caller's address for rate limiting.
+
+    X-Forwarded-For is only read when the app sits behind trusted proxies (each
+    one appends the address it saw), and then from the right, so a client can't
+    pick its own address by sending the header itself.
+    """
+    direct = request.client.host if request.client else "unknown"
+    if trusted_proxies <= 0:
+        return direct
+    hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    if len(hops) >= trusted_proxies:
+        return hops[-trusted_proxies]
+    return direct
 
 
 class ProtectionMiddleware(BaseHTTPMiddleware):
@@ -49,7 +58,7 @@ class ProtectionMiddleware(BaseHTTPMiddleware):
             return JSONResponse({"detail": "Request is too large"}, status_code=413)
 
         if path.startswith("/api/") and request.method != "OPTIONS":
-            ip = client_ip(request)
+            ip = client_ip(request, settings.trusted_proxy_count)
             if path.startswith("/api/v1/advisor"):
                 if not limiter.allow(f"advisor:{ip}", settings.advisor_rate_limit_per_minute):
                     return JSONResponse(

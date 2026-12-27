@@ -1,0 +1,80 @@
+# Production stack: Nginx (HTTPS) in front of the frontend and backend.
+#
+#   cp deploy/.env.prod.example deploy/.env.prod   # fill it in
+#   ./deploy/init-letsencrypt.sh                   # first time only
+#   docker compose --env-file deploy/.env.prod -f docker/docker-compose.prod.yml up -d
+#
+# Images come from your registry (REGISTRY/IMAGE_TAG) or are built here if missing.
+name: energyiq
+
+services:
+  backend:
+    image: ${REGISTRY:-energyiq}/energyiq-backend:${IMAGE_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    env_file:
+      - ../backend/.env
+    environment:
+      ENVIRONMENT: production
+      FRONTEND_URL: https://${DOMAIN}
+      TRUSTED_PROXY_COUNT: "1"
+    volumes:
+      # Drop a trained solar_xgb.joblib here without rebuilding the image.
+      - ../ml/models:/app/ml/models:ro
+    restart: unless-stopped
+    expose:
+      - "8000"
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  frontend:
+    image: ${REGISTRY:-energyiq}/energyiq-frontend:${IMAGE_TAG:-latest}
+    build:
+      context: ../frontend
+      args:
+        # The browser calls the API on the same domain through Nginx.
+        NEXT_PUBLIC_API_URL: https://${DOMAIN}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+    restart: unless-stopped
+    expose:
+      - "3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  nginx:
+    image: nginx:1.29-alpine
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../deploy/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - certbot-etc:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    # Reload every 6 hours so renewed certificates are picked up.
+    command: /bin/sh -c 'while :; do sleep 6h; nginx -s reload; done & /docker-entrypoint.sh nginx -g "daemon off;"'
+    logging: *logging
+
+  certbot:
+    image: certbot/certbot:v4.1.1
+    volumes:
+      - certbot-etc:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    entrypoint: /bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done'
+    restart: unless-stopped
+
+volumes:
+  certbot-etc:
+  certbot-www:
