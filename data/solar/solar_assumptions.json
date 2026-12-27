@@ -1,20 +1,56 @@
 {
-  "source": "EnergyIQ MVP baseline derived from Pakistan city solar potential assumptions. Replace with NASA POWER/PVGIS trained model outputs in Phase 4 ML upgrade.",
+  "source": "EnergyIQ baseline: city peak-sun-hour assumptions with seasonal factors. Values are planning assumptions, not measurements. Replaced by the trained model in ml/models when it is present.",
   "performance_ratio": 0.78,
   "default_peak_sun_hours": 5.2,
   "monthly_seasonality": [
-    { "month": "Jan", "factor": 0.78 },
-    { "month": "Feb", "factor": 0.86 },
-    { "month": "Mar", "factor": 1.02 },
-    { "month": "Apr", "factor": 1.1 },
-    { "month": "May", "factor": 1.15 },
-    { "month": "Jun", "factor": 1.12 },
-    { "month": "Jul", "factor": 1.04 },
-    { "month": "Aug", "factor": 1.02 },
-    { "month": "Sep", "factor": 1.03 },
-    { "month": "Oct", "factor": 0.98 },
-    { "month": "Nov", "factor": 0.85 },
-    { "month": "Dec", "factor": 0.75 }
+    {
+      "month": "Jan",
+      "factor": 0.78
+    },
+    {
+      "month": "Feb",
+      "factor": 0.86
+    },
+    {
+      "month": "Mar",
+      "factor": 1.02
+    },
+    {
+      "month": "Apr",
+      "factor": 1.1
+    },
+    {
+      "month": "May",
+      "factor": 1.15
+    },
+    {
+      "month": "Jun",
+      "factor": 1.12
+    },
+    {
+      "month": "Jul",
+      "factor": 1.04
+    },
+    {
+      "month": "Aug",
+      "factor": 1.02
+    },
+    {
+      "month": "Sep",
+      "factor": 1.03
+    },
+    {
+      "month": "Oct",
+      "factor": 0.98
+    },
+    {
+      "month": "Nov",
+      "factor": 0.85
+    },
+    {
+      "month": "Dec",
+      "factor": 0.75
+    }
   ],
   "city_peak_sun_hours": {
     "Lahore": 5.1,
@@ -27,6 +63,85 @@
     "Quetta": 5.8,
     "Hyderabad": 5.6,
     "Abbottabad": 4.8,
-    "Gwadar": 5.7
+    "Gwadar": 5.7,
+    "Gujranwala": 5.1,
+    "Sialkot": 5.0,
+    "Bahawalpur": 5.6,
+    "Sargodha": 5.3,
+    "Sukkur": 5.7,
+    "Larkana": 5.7,
+    "Mardan": 5.1,
+    "Dera Ismail Khan": 5.5,
+    "Parachinar": 5.3
+  },
+  "status": "assumed",
+  "uncertainty": {
+    "p10_factor": 0.9,
+    "p90_factor": 1.08
+  },
+  "temperature_derate_by_zone": {
+    "note": "Monthly multiplier for PV cell temperature losses relative to the annual average (assumed).",
+    "hot_dry": [
+      1.04,
+      1.03,
+      1.01,
+      0.98,
+      0.95,
+      0.94,
+      0.96,
+      0.97,
+      0.98,
+      1.0,
+      1.03,
+      1.05
+    ],
+    "hot_humid": [
+      1.02,
+      1.01,
+      0.99,
+      0.98,
+      0.97,
+      0.97,
+      0.98,
+      0.98,
+      0.98,
+      0.99,
+      1.01,
+      1.02
+    ],
+    "composite": [
+      1.04,
+      1.03,
+      1.01,
+      0.98,
+      0.96,
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.01,
+      1.03,
+      1.04
+    ],
+    "cold": [
+      1.05,
+      1.04,
+      1.02,
+      1.0,
+      0.98,
+      0.97,
+      0.97,
+      0.98,
+      0.99,
+      1.01,
+      1.03,
+      1.05
+    ]
+  },
+  "defaults": {
+    "tilt_deg": null,
+    "azimuth_deg": 180,
+    "shading_percent": 0,
+    "degradation_percent_per_year": 0.5
   }
 }

@@ -1,9 +1,6 @@
 from fastapi import APIRouter
 
-from app.schemas.recommendation import (
-    SolarRecommendationRequest,
-    SolarRecommendationResponse,
-)
+from app.schemas.recommendation import SolarRecommendationRequest, SolarRecommendationResponse
 from app.services.recommendation import recommend_solar_system
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])

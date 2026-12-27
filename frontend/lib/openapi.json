@@ -1,0 +1,4566 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EnergyIQ AI API",
+    "description": "Energy consumption, Pakistan electricity bills, solar forecasts, solar recommendations and a grounded AI advisor.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/locations": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Locations",
+        "operationId": "list_locations_api_v1_locations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Location"
+                  },
+                  "type": "array",
+                  "title": "Response List Locations Api V1 Locations Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/locations/resolve": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Resolve",
+        "description": "Snap any point in Pakistan to the nearest known city's data.",
+        "operationId": "resolve_api_v1_locations_resolve_get",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Latitude"
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Longitude"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolvedLocation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/appliances": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Appliances",
+        "operationId": "list_appliances_api_v1_appliances_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Appliance"
+                  },
+                  "type": "array",
+                  "title": "Response List Appliances Api V1 Appliances Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/discos": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Discos",
+        "operationId": "list_discos_api_v1_discos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Disco"
+                  },
+                  "type": "array",
+                  "title": "Response List Discos Api V1 Discos Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/energy-profiles/preview": {
+      "post": {
+        "tags": [
+          "energy profiles"
+        ],
+        "summary": "Preview Energy Profile",
+        "operationId": "preview_energy_profile_api_v1_energy_profiles_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnergyProfileInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnergyProfilePreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consumption/estimate": {
+      "post": {
+        "tags": [
+          "consumption"
+        ],
+        "summary": "Estimate",
+        "operationId": "estimate_api_v1_consumption_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumptionEstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumptionEstimateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bills/estimate": {
+      "post": {
+        "tags": [
+          "bills"
+        ],
+        "summary": "Estimate",
+        "operationId": "estimate_api_v1_bills_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillEstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillEstimateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bills/reverse": {
+      "post": {
+        "tags": [
+          "bills"
+        ],
+        "summary": "Reverse",
+        "description": "Estimate monthly kWh from a bill amount.",
+        "operationId": "reverse_api_v1_bills_reverse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillFromAmountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillFromAmountResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/solar/forecast": {
+      "post": {
+        "tags": [
+          "solar"
+        ],
+        "summary": "Forecast",
+        "operationId": "forecast_api_v1_solar_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolarForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolarForecastResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/solar": {
+      "post": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "Recommend Solar",
+        "operationId": "recommend_solar_api_v1_recommendations_solar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolarRecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolarRecommendationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analysis": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Create Analysis",
+        "description": "Run consumption, bill, solar and recommendation engines in one call.",
+        "operationId": "create_analysis_api_v1_analysis_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest-Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "List Analyses",
+        "operationId": "list_analyses_api_v1_analyses_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnalysisSummary"
+                  },
+                  "title": "Response List Analyses Api V1 Analyses Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Get Analysis",
+        "operationId": "get_analysis_api_v1_analyses__analysis_id__get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Delete Analysis",
+        "operationId": "delete_analysis_api_v1_analyses__analysis_id__delete",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/share": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Share Analysis",
+        "operationId": "share_analysis_api_v1_analyses__analysis_id__share_post",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Unshare Analysis",
+        "operationId": "unshare_analysis_api_v1_analyses__analysis_id__share_delete",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/{token}": {
+      "get": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Get Shared",
+        "description": "Read-only view of an analysis its owner chose to share.",
+        "operationId": "get_shared_api_v1_shared__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/advisor/chat": {
+      "post": {
+        "tags": [
+          "advisor"
+        ],
+        "summary": "Chat",
+        "operationId": "chat_api_v1_advisor_chat_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvisorChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/advisor/chat/stream": {
+      "post": {
+        "tags": [
+          "advisor"
+        ],
+        "summary": "Chat Stream",
+        "description": "Server-sent events: `meta`, many `token`, then `done` with the checked answer.",
+        "operationId": "chat_stream_api_v1_advisor_chat_stream_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvisorChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/advisor/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "advisor"
+        ],
+        "summary": "Get Session",
+        "operationId": "get_session_api_v1_advisor_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChatTurn"
+                  },
+                  "title": "Response Get Session Api V1 Advisor Sessions  Session Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_v1_me_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdvisorChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "context": {
+            "$ref": "#/components/schemas/AdvisorContext"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatTurn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "History"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "en",
+              "ur"
+            ],
+            "title": "Language",
+            "default": "auto"
+          },
+          "analysis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Id"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "context"
+        ],
+        "title": "AdvisorChatRequest"
+      },
+      "AdvisorChatResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "grounded": {
+            "type": "boolean",
+            "title": "Grounded",
+            "default": true
+          },
+          "grounded_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Grounded Fields"
+          },
+          "tools_used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools Used"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "answer",
+          "grounded_fields",
+          "notes"
+        ],
+        "title": "AdvisorChatResponse"
+      },
+      "AdvisorContext": {
+        "properties": {
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "property_type": {
+            "type": "string",
+            "title": "Property Type"
+          },
+          "input_mode": {
+            "type": "string",
+            "title": "Input Mode"
+          },
+          "monthly_consumption_kwh": {
+            "type": "number",
+            "title": "Monthly Consumption Kwh"
+          },
+          "estimated_bill_pkr": {
+            "type": "number",
+            "title": "Estimated Bill Pkr"
+          },
+          "recommended_solar_kw": {
+            "type": "number",
+            "title": "Recommended Solar Kw"
+          },
+          "expected_solar_generation_kwh": {
+            "type": "number",
+            "title": "Expected Solar Generation Kwh"
+          },
+          "bill_after_solar_pkr": {
+            "type": "number",
+            "title": "Bill After Solar Pkr"
+          },
+          "monthly_savings_pkr": {
+            "type": "number",
+            "title": "Monthly Savings Pkr"
+          },
+          "annual_savings_pkr": {
+            "type": "number",
+            "title": "Annual Savings Pkr"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "roi_percent": {
+            "type": "number",
+            "title": "Roi Percent"
+          },
+          "co2_avoided_kg_year": {
+            "type": "number",
+            "title": "Co2 Avoided Kg Year"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco"
+          },
+          "peak_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Month"
+          },
+          "peak_month_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Month Kwh"
+          },
+          "yearly_bill_pkr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yearly Bill Pkr"
+          },
+          "slab_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slab Label"
+          },
+          "top_appliances": {
+            "items": {
+              "$ref": "#/components/schemas/ApplianceShare"
+            },
+            "type": "array",
+            "title": "Top Appliances"
+          },
+          "battery_kwh": {
+            "type": "number",
+            "title": "Battery Kwh",
+            "default": 0
+          },
+          "system_cost_pkr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "System Cost Pkr"
+          },
+          "npv_pkr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Npv Pkr"
+          },
+          "self_sufficiency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Self Sufficiency"
+          },
+          "metering_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metering Mode"
+          },
+          "export_rate_pkr_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Export Rate Pkr Per Kwh"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "battery_options": {
+            "items": {
+              "$ref": "#/components/schemas/BatteryChoice"
+            },
+            "type": "array",
+            "title": "Battery Options"
+          },
+          "engine_inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engine Inputs",
+            "description": "Inputs that let the advisor re-run the engines for what-if questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_city",
+          "property_type",
+          "input_mode",
+          "monthly_consumption_kwh",
+          "estimated_bill_pkr",
+          "recommended_solar_kw",
+          "expected_solar_generation_kwh",
+          "bill_after_solar_pkr",
+          "monthly_savings_pkr",
+          "annual_savings_pkr",
+          "payback_years",
+          "roi_percent",
+          "co2_avoided_kg_year"
+        ],
+        "title": "AdvisorContext",
+        "description": "Structured EnergyIQ results. The advisor may only quote numbers from here or from tools."
+      },
+      "AnalysisRequest-Input": {
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/EnergyProfileInput"
+          },
+          "solar": {
+            "$ref": "#/components/schemas/SolarPreferences"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "save": {
+            "type": "boolean",
+            "title": "Save",
+            "description": "Save to your history when signed in",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisRequest-Output": {
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/EnergyProfileInput"
+          },
+          "solar": {
+            "$ref": "#/components/schemas/SolarPreferences"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "save": {
+            "type": "boolean",
+            "title": "Save",
+            "description": "Save to your history when signed in",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisResponse": {
+        "properties": {
+          "readiness": {
+            "$ref": "#/components/schemas/Readiness"
+          },
+          "consumption": {
+            "$ref": "#/components/schemas/ConsumptionEstimateResponse"
+          },
+          "bill": {
+            "$ref": "#/components/schemas/BillEstimateResponse",
+            "description": "Bill for an average month"
+          },
+          "yearly_bill_pkr": {
+            "type": "number",
+            "title": "Yearly Bill Pkr"
+          },
+          "average_monthly_bill_pkr": {
+            "type": "number",
+            "title": "Average Monthly Bill Pkr"
+          },
+          "solar_forecast": {
+            "$ref": "#/components/schemas/SolarForecastResponse",
+            "description": "Forecast for the recommended size"
+          },
+          "recommendation": {
+            "$ref": "#/components/schemas/SolarRecommendationResponse"
+          },
+          "advisor_context": {
+            "$ref": "#/components/schemas/AdvisorContext"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "saved": {
+            "type": "boolean",
+            "title": "Saved",
+            "default": false
+          },
+          "share_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Token"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "request": {
+            "$ref": "#/components/schemas/AnalysisRequest-Output"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "readiness",
+          "consumption",
+          "bill",
+          "yearly_bill_pkr",
+          "average_monthly_bill_pkr",
+          "solar_forecast",
+          "recommendation",
+          "advisor_context",
+          "engine_version",
+          "title",
+          "created_at",
+          "request"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "AnalysisSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "property_type": {
+            "type": "string",
+            "title": "Property Type"
+          },
+          "monthly_kwh": {
+            "type": "number",
+            "title": "Monthly Kwh"
+          },
+          "monthly_bill_pkr": {
+            "type": "number",
+            "title": "Monthly Bill Pkr"
+          },
+          "recommended_kw": {
+            "type": "number",
+            "title": "Recommended Kw"
+          },
+          "monthly_savings_pkr": {
+            "type": "number",
+            "title": "Monthly Savings Pkr"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "shared": {
+            "type": "boolean",
+            "title": "Shared"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "location_city",
+          "property_type",
+          "monthly_kwh",
+          "monthly_bill_pkr",
+          "recommended_kw",
+          "monthly_savings_pkr",
+          "payback_years",
+          "shared",
+          "created_at"
+        ],
+        "title": "AnalysisSummary"
+      },
+      "Appliance": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "default_power_w": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Default Power W"
+          },
+          "typical_hours_per_day": {
+            "type": "number",
+            "maximum": 24.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Typical Hours Per Day"
+          },
+          "duty_cycle": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Duty Cycle"
+          },
+          "season_profile": {
+            "type": "string",
+            "title": "Season Profile"
+          },
+          "daytime_share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Daytime Share"
+          },
+          "used_in": {
+            "type": "string",
+            "enum": [
+              "home",
+              "business",
+              "both"
+            ],
+            "title": "Used In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "category",
+          "default_power_w",
+          "typical_hours_per_day",
+          "duty_cycle",
+          "season_profile",
+          "daytime_share",
+          "used_in"
+        ],
+        "title": "Appliance"
+      },
+      "ApplianceConsumption": {
+        "properties": {
+          "appliance_key": {
+            "type": "string",
+            "title": "Appliance Key"
+          },
+          "appliance_name": {
+            "type": "string",
+            "title": "Appliance Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "power_w": {
+            "type": "integer",
+            "title": "Power W"
+          },
+          "hours_per_day": {
+            "type": "number",
+            "title": "Hours Per Day"
+          },
+          "duty_cycle": {
+            "type": "number",
+            "title": "Duty Cycle"
+          },
+          "season_profile": {
+            "type": "string",
+            "title": "Season Profile"
+          },
+          "average_monthly_kwh": {
+            "type": "number",
+            "title": "Average Monthly Kwh"
+          },
+          "peak_month_kwh": {
+            "type": "number",
+            "title": "Peak Month Kwh"
+          },
+          "share_percent": {
+            "type": "number",
+            "title": "Share Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "appliance_key",
+          "appliance_name",
+          "category",
+          "quantity",
+          "power_w",
+          "hours_per_day",
+          "duty_cycle",
+          "season_profile",
+          "average_monthly_kwh",
+          "peak_month_kwh",
+          "share_percent"
+        ],
+        "title": "ApplianceConsumption"
+      },
+      "ApplianceShare": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "share_percent": {
+            "type": "number",
+            "title": "Share Percent"
+          },
+          "average_monthly_kwh": {
+            "type": "number",
+            "title": "Average Monthly Kwh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "share_percent",
+          "average_monthly_kwh"
+        ],
+        "title": "ApplianceShare"
+      },
+      "ApplianceUsage": {
+        "properties": {
+          "appliance_key": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Appliance Key"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Quantity"
+          },
+          "hours_per_day": {
+            "type": "number",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Hours Per Day",
+            "description": "Hours on a typical day when the appliance is in use"
+          },
+          "power_w": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Power W"
+          }
+        },
+        "type": "object",
+        "required": [
+          "appliance_key",
+          "quantity",
+          "hours_per_day"
+        ],
+        "title": "ApplianceUsage"
+      },
+      "BatteryChoice": {
+        "properties": {
+          "battery_kwh": {
+            "type": "number",
+            "title": "Battery Kwh"
+          },
+          "system_cost_pkr": {
+            "type": "number",
+            "title": "System Cost Pkr"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "backup_hours": {
+            "type": "number",
+            "title": "Backup Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "battery_kwh",
+          "system_cost_pkr",
+          "payback_years",
+          "backup_hours"
+        ],
+        "title": "BatteryChoice"
+      },
+      "BatteryOption": {
+        "properties": {
+          "battery_kwh": {
+            "type": "number",
+            "title": "Battery Kwh"
+          },
+          "system_cost_pkr": {
+            "type": "number",
+            "title": "System Cost Pkr"
+          },
+          "annual_savings_pkr": {
+            "type": "number",
+            "title": "Annual Savings Pkr"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "npv_pkr": {
+            "type": "number",
+            "title": "Npv Pkr"
+          },
+          "self_sufficiency": {
+            "type": "number",
+            "title": "Self Sufficiency"
+          },
+          "backup_hours": {
+            "type": "number",
+            "title": "Backup Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "battery_kwh",
+          "system_cost_pkr",
+          "annual_savings_pkr",
+          "payback_years",
+          "npv_pkr",
+          "self_sufficiency",
+          "backup_hours"
+        ],
+        "title": "BatteryOption"
+      },
+      "BillEstimateRequest": {
+        "properties": {
+          "customer_type": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial",
+              "small_business"
+            ],
+            "title": "Customer Type",
+            "default": "residential"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco",
+            "description": "Electricity company code, e.g. LESCO or KE"
+          },
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City",
+            "description": "Used to pick the company when disco is empty"
+          },
+          "is_protected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Protected",
+            "description": "True if the last 6 months were all 200 units or less. Empty = guess from units."
+          },
+          "is_lifeline": {
+            "type": "boolean",
+            "title": "Is Lifeline",
+            "default": false
+          },
+          "connection_phase": {
+            "type": "string",
+            "enum": [
+              "single",
+              "three"
+            ],
+            "title": "Connection Phase",
+            "default": "single"
+          },
+          "is_tax_filer": {
+            "type": "boolean",
+            "title": "Is Tax Filer",
+            "default": true
+          },
+          "include_taxes": {
+            "type": "boolean",
+            "title": "Include Taxes",
+            "default": true
+          },
+          "monthly_kwh": {
+            "type": "number",
+            "maximum": 100000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Monthly Kwh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "monthly_kwh"
+        ],
+        "title": "BillEstimateRequest"
+      },
+      "BillEstimateResponse": {
+        "properties": {
+          "customer_type": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial"
+            ],
+            "title": "Customer Type"
+          },
+          "disco": {
+            "type": "string",
+            "title": "Disco"
+          },
+          "disco_name": {
+            "type": "string",
+            "title": "Disco Name"
+          },
+          "monthly_kwh": {
+            "type": "number",
+            "title": "Monthly Kwh"
+          },
+          "billable_units": {
+            "type": "integer",
+            "title": "Billable Units"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "slab_label": {
+            "type": "string",
+            "title": "Slab Label"
+          },
+          "rate_pkr_per_kwh": {
+            "type": "number",
+            "title": "Rate Pkr Per Kwh"
+          },
+          "energy_charge_pkr": {
+            "type": "number",
+            "title": "Energy Charge Pkr"
+          },
+          "fixed_charge_pkr": {
+            "type": "number",
+            "title": "Fixed Charge Pkr"
+          },
+          "subtotal_pkr": {
+            "type": "number",
+            "title": "Subtotal Pkr",
+            "description": "Base tariff only: energy + fixed charge"
+          },
+          "other_charges_pkr": {
+            "type": "number",
+            "title": "Other Charges Pkr",
+            "description": "Adjustments, duty, taxes and fees"
+          },
+          "estimated_bill_pkr": {
+            "type": "number",
+            "title": "Estimated Bill Pkr"
+          },
+          "effective_rate_pkr_per_kwh": {
+            "type": "number",
+            "title": "Effective Rate Pkr Per Kwh"
+          },
+          "forecast_plus_10_percent_pkr": {
+            "type": "number",
+            "title": "Forecast Plus 10 Percent Pkr"
+          },
+          "line_items": {
+            "items": {
+              "$ref": "#/components/schemas/TariffLineItem"
+            },
+            "type": "array",
+            "title": "Line Items"
+          },
+          "slab_warning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SlabWarning"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tariff_source": {
+            "type": "string",
+            "title": "Tariff Source"
+          },
+          "tariff_source_url": {
+            "type": "string",
+            "title": "Tariff Source Url"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_type",
+          "disco",
+          "disco_name",
+          "monthly_kwh",
+          "billable_units",
+          "category",
+          "slab_label",
+          "rate_pkr_per_kwh",
+          "energy_charge_pkr",
+          "fixed_charge_pkr",
+          "subtotal_pkr",
+          "other_charges_pkr",
+          "estimated_bill_pkr",
+          "effective_rate_pkr_per_kwh",
+          "forecast_plus_10_percent_pkr",
+          "line_items",
+          "tariff_source",
+          "tariff_source_url",
+          "notes"
+        ],
+        "title": "BillEstimateResponse"
+      },
+      "BillFromAmountRequest": {
+        "properties": {
+          "customer_type": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial",
+              "small_business"
+            ],
+            "title": "Customer Type",
+            "default": "residential"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco",
+            "description": "Electricity company code, e.g. LESCO or KE"
+          },
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City",
+            "description": "Used to pick the company when disco is empty"
+          },
+          "is_protected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Protected",
+            "description": "True if the last 6 months were all 200 units or less. Empty = guess from units."
+          },
+          "is_lifeline": {
+            "type": "boolean",
+            "title": "Is Lifeline",
+            "default": false
+          },
+          "connection_phase": {
+            "type": "string",
+            "enum": [
+              "single",
+              "three"
+            ],
+            "title": "Connection Phase",
+            "default": "single"
+          },
+          "is_tax_filer": {
+            "type": "boolean",
+            "title": "Is Tax Filer",
+            "default": true
+          },
+          "include_taxes": {
+            "type": "boolean",
+            "title": "Include Taxes",
+            "default": true
+          },
+          "bill_pkr": {
+            "type": "number",
+            "maximum": 50000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Bill Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bill_pkr"
+        ],
+        "title": "BillFromAmountRequest"
+      },
+      "BillFromAmountResponse": {
+        "properties": {
+          "bill_pkr": {
+            "type": "number",
+            "title": "Bill Pkr"
+          },
+          "estimated_kwh": {
+            "type": "number",
+            "title": "Estimated Kwh"
+          },
+          "effective_rate_pkr_per_kwh": {
+            "type": "number",
+            "title": "Effective Rate Pkr Per Kwh"
+          },
+          "exact_match": {
+            "type": "boolean",
+            "title": "Exact Match",
+            "description": "False when the amount falls in a jump between two slabs; the closest lower usage is returned"
+          },
+          "bill_at_estimate_pkr": {
+            "type": "number",
+            "title": "Bill At Estimate Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bill_pkr",
+          "estimated_kwh",
+          "effective_rate_pkr_per_kwh",
+          "exact_match",
+          "bill_at_estimate_pkr"
+        ],
+        "title": "BillFromAmountResponse"
+      },
+      "CashFlowYear": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "savings_pkr": {
+            "type": "number",
+            "title": "Savings Pkr"
+          },
+          "costs_pkr": {
+            "type": "number",
+            "title": "Costs Pkr"
+          },
+          "net_pkr": {
+            "type": "number",
+            "title": "Net Pkr"
+          },
+          "cumulative_pkr": {
+            "type": "number",
+            "title": "Cumulative Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year",
+          "savings_pkr",
+          "costs_pkr",
+          "net_pkr",
+          "cumulative_pkr"
+        ],
+        "title": "CashFlowYear"
+      },
+      "ChatTurn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatTurn"
+      },
+      "ConsumptionEstimateRequest": {
+        "properties": {
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/PropertyType"
+          },
+          "input_mode": {
+            "$ref": "#/components/schemas/InputMode"
+          },
+          "monthly_bill_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Bill Pkr"
+          },
+          "monthly_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Kwh"
+          },
+          "reference_month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Month",
+            "description": "Month the bill or kWh is from. Empty = a typical month."
+          },
+          "appliances": {
+            "items": {
+              "$ref": "#/components/schemas/ApplianceUsage"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Appliances"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyReading"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "History"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco"
+          },
+          "is_protected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Protected"
+          },
+          "connection_phase": {
+            "type": "string",
+            "enum": [
+              "single",
+              "three"
+            ],
+            "title": "Connection Phase",
+            "default": "single"
+          },
+          "is_tax_filer": {
+            "type": "boolean",
+            "title": "Is Tax Filer",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "property_type",
+          "input_mode"
+        ],
+        "title": "ConsumptionEstimateRequest"
+      },
+      "ConsumptionEstimateResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "location": {
+            "$ref": "#/components/schemas/ResolvedLocation"
+          },
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "property_type": {
+            "type": "string",
+            "title": "Property Type"
+          },
+          "estimated_monthly_kwh": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Estimated Monthly Kwh",
+            "description": "Average month over the year"
+          },
+          "estimated_daily_kwh": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Estimated Daily Kwh"
+          },
+          "annual_kwh": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Annual Kwh"
+          },
+          "peak_month": {
+            "type": "string",
+            "title": "Peak Month"
+          },
+          "peak_month_kwh": {
+            "type": "number",
+            "title": "Peak Month Kwh"
+          },
+          "low_month": {
+            "type": "string",
+            "title": "Low Month"
+          },
+          "low_month_kwh": {
+            "type": "number",
+            "title": "Low Month Kwh"
+          },
+          "monthly_profile": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyConsumption"
+            },
+            "type": "array",
+            "title": "Monthly Profile"
+          },
+          "daytime_share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Daytime Share",
+            "description": "Share of daily use between 7:00 and 18:00"
+          },
+          "bill_to_kwh_rate_pkr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bill To Kwh Rate Pkr"
+          },
+          "appliance_breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/ApplianceConsumption"
+            },
+            "type": "array",
+            "title": "Appliance Breakdown"
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "location",
+          "location_city",
+          "property_type",
+          "estimated_monthly_kwh",
+          "estimated_daily_kwh",
+          "annual_kwh",
+          "peak_month",
+          "peak_month_kwh",
+          "low_month",
+          "low_month_kwh",
+          "monthly_profile",
+          "daytime_share",
+          "appliance_breakdown",
+          "confidence",
+          "notes"
+        ],
+        "title": "ConsumptionEstimateResponse"
+      },
+      "CostBreakdown": {
+        "properties": {
+          "panels_pkr": {
+            "type": "number",
+            "title": "Panels Pkr"
+          },
+          "inverter_pkr": {
+            "type": "number",
+            "title": "Inverter Pkr"
+          },
+          "structure_and_wiring_pkr": {
+            "type": "number",
+            "title": "Structure And Wiring Pkr"
+          },
+          "installation_pkr": {
+            "type": "number",
+            "title": "Installation Pkr"
+          },
+          "battery_pkr": {
+            "type": "number",
+            "title": "Battery Pkr"
+          },
+          "fixed_costs_pkr": {
+            "type": "number",
+            "title": "Fixed Costs Pkr"
+          },
+          "total_pkr": {
+            "type": "number",
+            "title": "Total Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "panels_pkr",
+          "inverter_pkr",
+          "structure_and_wiring_pkr",
+          "installation_pkr",
+          "battery_pkr",
+          "fixed_costs_pkr",
+          "total_pkr"
+        ],
+        "title": "CostBreakdown"
+      },
+      "Disco": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "fpa_pkr_per_kwh": {
+            "type": "number",
+            "title": "Fpa Pkr Per Kwh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "fpa_pkr_per_kwh"
+        ],
+        "title": "Disco"
+      },
+      "EnergyProfileInput": {
+        "properties": {
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/PropertyType"
+          },
+          "input_mode": {
+            "$ref": "#/components/schemas/InputMode"
+          },
+          "monthly_bill_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Bill Pkr"
+          },
+          "monthly_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Kwh"
+          },
+          "reference_month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 12.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Month",
+            "description": "Month the bill or kWh is from. Empty = a typical month."
+          },
+          "appliances": {
+            "items": {
+              "$ref": "#/components/schemas/ApplianceUsage"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Appliances"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyReading"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "History"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco"
+          },
+          "is_protected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Protected"
+          },
+          "connection_phase": {
+            "type": "string",
+            "enum": [
+              "single",
+              "three"
+            ],
+            "title": "Connection Phase",
+            "default": "single"
+          },
+          "is_tax_filer": {
+            "type": "boolean",
+            "title": "Is Tax Filer",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "property_type",
+          "input_mode"
+        ],
+        "title": "EnergyProfileInput"
+      },
+      "EnergyProfilePreviewResponse": {
+        "properties": {
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/PropertyType"
+          },
+          "input_mode": {
+            "$ref": "#/components/schemas/InputMode"
+          },
+          "data_readiness_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Data Readiness Score"
+          },
+          "factors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "accepted_appliances": {
+            "type": "integer",
+            "title": "Accepted Appliances"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_city",
+          "property_type",
+          "input_mode",
+          "data_readiness_score",
+          "factors",
+          "message",
+          "accepted_appliances"
+        ],
+        "title": "EnergyProfilePreviewResponse"
+      },
+      "Financing": {
+        "properties": {
+          "down_payment_percent": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Down Payment Percent",
+            "default": 20
+          },
+          "markup_percent": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Markup Percent",
+            "description": "Yearly bank markup",
+            "default": 18
+          },
+          "tenure_years": {
+            "type": "integer",
+            "maximum": 15.0,
+            "minimum": 1.0,
+            "title": "Tenure Years",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "title": "Financing"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "supabase": {
+            "type": "string",
+            "title": "Supabase",
+            "default": "not_configured"
+          },
+          "advisor_provider": {
+            "type": "string",
+            "title": "Advisor Provider",
+            "default": "fallback"
+          },
+          "solar_model": {
+            "type": "string",
+            "title": "Solar Model",
+            "default": "baseline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "environment"
+        ],
+        "title": "HealthResponse"
+      },
+      "InputMode": {
+        "type": "string",
+        "enum": [
+          "monthly_bill",
+          "monthly_kwh",
+          "appliances",
+          "history"
+        ],
+        "title": "InputMode"
+      },
+      "LoanSummary": {
+        "properties": {
+          "principal_pkr": {
+            "type": "number",
+            "title": "Principal Pkr"
+          },
+          "down_payment_pkr": {
+            "type": "number",
+            "title": "Down Payment Pkr"
+          },
+          "monthly_installment_pkr": {
+            "type": "number",
+            "title": "Monthly Installment Pkr"
+          },
+          "total_markup_pkr": {
+            "type": "number",
+            "title": "Total Markup Pkr"
+          },
+          "average_monthly_savings_pkr": {
+            "type": "number",
+            "title": "Average Monthly Savings Pkr"
+          },
+          "monthly_net_pkr": {
+            "type": "number",
+            "title": "Monthly Net Pkr",
+            "description": "Savings minus installment; negative = you pay extra each month"
+          }
+        },
+        "type": "object",
+        "required": [
+          "principal_pkr",
+          "down_payment_pkr",
+          "monthly_installment_pkr",
+          "total_markup_pkr",
+          "average_monthly_savings_pkr",
+          "monthly_net_pkr"
+        ],
+        "title": "LoanSummary"
+      },
+      "Location": {
+        "properties": {
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "province": {
+            "type": "string",
+            "title": "Province"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "disco": {
+            "type": "string",
+            "title": "Disco"
+          },
+          "climate_zone": {
+            "type": "string",
+            "enum": [
+              "hot_dry",
+              "hot_humid",
+              "composite",
+              "cold"
+            ],
+            "title": "Climate Zone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "city",
+          "province",
+          "latitude",
+          "longitude",
+          "disco",
+          "climate_zone"
+        ],
+        "title": "Location"
+      },
+      "Me": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email"
+        ],
+        "title": "Me"
+      },
+      "MonthlyConsumption": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "month_number": {
+            "type": "integer",
+            "title": "Month Number"
+          },
+          "kwh": {
+            "type": "number",
+            "title": "Kwh"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "'reading' for a value the user gave, 'estimate' otherwise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "month_number",
+          "kwh",
+          "source"
+        ],
+        "title": "MonthlyConsumption"
+      },
+      "MonthlyReading": {
+        "properties": {
+          "month": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Month"
+          },
+          "kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kwh"
+          },
+          "bill_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bill Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month"
+        ],
+        "title": "MonthlyReading"
+      },
+      "MonthlySolarDetail": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "load_kwh": {
+            "type": "number",
+            "title": "Load Kwh"
+          },
+          "generation_kwh": {
+            "type": "number",
+            "title": "Generation Kwh"
+          },
+          "self_consumed_kwh": {
+            "type": "number",
+            "title": "Self Consumed Kwh"
+          },
+          "imported_kwh": {
+            "type": "number",
+            "title": "Imported Kwh"
+          },
+          "exported_kwh": {
+            "type": "number",
+            "title": "Exported Kwh"
+          },
+          "bill_before_pkr": {
+            "type": "number",
+            "title": "Bill Before Pkr"
+          },
+          "bill_after_pkr": {
+            "type": "number",
+            "title": "Bill After Pkr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "load_kwh",
+          "generation_kwh",
+          "self_consumed_kwh",
+          "imported_kwh",
+          "exported_kwh",
+          "bill_before_pkr",
+          "bill_after_pkr"
+        ],
+        "title": "MonthlySolarDetail"
+      },
+      "MonthlySolarForecast": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "generation_kwh": {
+            "type": "number",
+            "title": "Generation Kwh"
+          },
+          "p10_kwh": {
+            "type": "number",
+            "title": "P10 Kwh"
+          },
+          "p90_kwh": {
+            "type": "number",
+            "title": "P90 Kwh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "generation_kwh",
+          "p10_kwh",
+          "p90_kwh"
+        ],
+        "title": "MonthlySolarForecast"
+      },
+      "PropertyType": {
+        "type": "string",
+        "enum": [
+          "house",
+          "apartment",
+          "small_business"
+        ],
+        "title": "PropertyType"
+      },
+      "Readiness": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "factors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "factors",
+          "message"
+        ],
+        "title": "Readiness"
+      },
+      "ResolvedLocation": {
+        "properties": {
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "province": {
+            "type": "string",
+            "title": "Province"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "disco": {
+            "type": "string",
+            "title": "Disco"
+          },
+          "climate_zone": {
+            "type": "string",
+            "enum": [
+              "hot_dry",
+              "hot_humid",
+              "composite",
+              "cold"
+            ],
+            "title": "Climate Zone"
+          },
+          "nearest_known_city": {
+            "type": "string",
+            "title": "Nearest Known City"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "city",
+          "province",
+          "latitude",
+          "longitude",
+          "disco",
+          "climate_zone",
+          "nearest_known_city",
+          "distance_km"
+        ],
+        "title": "ResolvedLocation",
+        "description": "A location the engines can use: a known city or a point snapped to the nearest one."
+      },
+      "ShareResponse": {
+        "properties": {
+          "share_token": {
+            "type": "string",
+            "title": "Share Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "share_token"
+        ],
+        "title": "ShareResponse"
+      },
+      "SlabWarning": {
+        "properties": {
+          "units_to_next_slab": {
+            "type": "integer",
+            "title": "Units To Next Slab"
+          },
+          "next_slab_label": {
+            "type": "string",
+            "title": "Next Slab Label"
+          },
+          "extra_cost_pkr": {
+            "type": "number",
+            "title": "Extra Cost Pkr",
+            "description": "How much more the bill would be one unit into the next slab"
+          }
+        },
+        "type": "object",
+        "required": [
+          "units_to_next_slab",
+          "next_slab_label",
+          "extra_cost_pkr"
+        ],
+        "title": "SlabWarning"
+      },
+      "SolarCandidate": {
+        "properties": {
+          "system_capacity_kw": {
+            "type": "number",
+            "title": "System Capacity Kw"
+          },
+          "battery_kwh": {
+            "type": "number",
+            "title": "Battery Kwh"
+          },
+          "expected_generation_kwh": {
+            "type": "number",
+            "title": "Expected Generation Kwh",
+            "description": "Average month"
+          },
+          "usable_generation_kwh": {
+            "type": "number",
+            "title": "Usable Generation Kwh",
+            "description": "Average month of solar used on site"
+          },
+          "exported_kwh": {
+            "type": "number",
+            "title": "Exported Kwh",
+            "description": "Average month"
+          },
+          "offset_ratio": {
+            "type": "number",
+            "title": "Offset Ratio",
+            "description": "Share of yearly use covered by solar (used + exported)"
+          },
+          "self_sufficiency": {
+            "type": "number",
+            "title": "Self Sufficiency",
+            "description": "Share of yearly use supplied directly by solar"
+          },
+          "estimated_bill_after_solar_pkr": {
+            "type": "number",
+            "title": "Estimated Bill After Solar Pkr"
+          },
+          "monthly_savings_pkr": {
+            "type": "number",
+            "title": "Monthly Savings Pkr"
+          },
+          "annual_savings_pkr": {
+            "type": "number",
+            "title": "Annual Savings Pkr"
+          },
+          "system_cost_pkr": {
+            "type": "number",
+            "title": "System Cost Pkr"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "roi_percent": {
+            "type": "number",
+            "title": "Roi Percent"
+          },
+          "npv_pkr": {
+            "type": "number",
+            "title": "Npv Pkr"
+          },
+          "irr_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Irr Percent"
+          },
+          "lifetime_savings_pkr": {
+            "type": "number",
+            "title": "Lifetime Savings Pkr"
+          },
+          "co2_avoided_kg_month": {
+            "type": "number",
+            "title": "Co2 Avoided Kg Month"
+          },
+          "fits_roof": {
+            "type": "boolean",
+            "title": "Fits Roof",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "system_capacity_kw",
+          "battery_kwh",
+          "expected_generation_kwh",
+          "usable_generation_kwh",
+          "exported_kwh",
+          "offset_ratio",
+          "self_sufficiency",
+          "estimated_bill_after_solar_pkr",
+          "monthly_savings_pkr",
+          "annual_savings_pkr",
+          "system_cost_pkr",
+          "payback_years",
+          "roi_percent",
+          "npv_pkr",
+          "irr_percent",
+          "lifetime_savings_pkr",
+          "co2_avoided_kg_month"
+        ],
+        "title": "SolarCandidate"
+      },
+      "SolarForecastRequest": {
+        "properties": {
+          "tilt_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tilt Deg",
+            "description": "Empty = best tilt for the latitude"
+          },
+          "azimuth_deg": {
+            "type": "number",
+            "maximum": 360.0,
+            "minimum": 0.0,
+            "title": "Azimuth Deg",
+            "description": "180 = facing south",
+            "default": 180
+          },
+          "shading_percent": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": 0.0,
+            "title": "Shading Percent",
+            "default": 0
+          },
+          "degradation_percent_per_year": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Degradation Percent Per Year",
+            "default": 0.5
+          },
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "system_capacity_kw": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "System Capacity Kw"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 1.0,
+            "title": "Year",
+            "description": "System age in years (for degradation)",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "system_capacity_kw"
+        ],
+        "title": "SolarForecastRequest"
+      },
+      "SolarForecastResponse": {
+        "properties": {
+          "location": {
+            "$ref": "#/components/schemas/ResolvedLocation"
+          },
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "province": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Province"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "system_capacity_kw": {
+            "type": "number",
+            "title": "System Capacity Kw"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method",
+            "description": "'ml' when the trained model is used, otherwise 'baseline'"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "peak_sun_hours": {
+            "type": "number",
+            "title": "Peak Sun Hours"
+          },
+          "performance_ratio": {
+            "type": "number",
+            "title": "Performance Ratio"
+          },
+          "orientation_factor": {
+            "type": "number",
+            "title": "Orientation Factor"
+          },
+          "generation_per_kw_month_kwh": {
+            "type": "number",
+            "title": "Generation Per Kw Month Kwh"
+          },
+          "expected_monthly_generation_kwh": {
+            "type": "number",
+            "title": "Expected Monthly Generation Kwh"
+          },
+          "expected_annual_generation_kwh": {
+            "type": "number",
+            "title": "Expected Annual Generation Kwh"
+          },
+          "annual_p10_kwh": {
+            "type": "number",
+            "title": "Annual P10 Kwh"
+          },
+          "annual_p90_kwh": {
+            "type": "number",
+            "title": "Annual P90 Kwh"
+          },
+          "monthly_forecast": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlySolarForecast"
+            },
+            "type": "array",
+            "title": "Monthly Forecast"
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location",
+          "location_city",
+          "province",
+          "latitude",
+          "longitude",
+          "system_capacity_kw",
+          "method",
+          "model_version",
+          "peak_sun_hours",
+          "performance_ratio",
+          "orientation_factor",
+          "generation_per_kw_month_kwh",
+          "expected_monthly_generation_kwh",
+          "expected_annual_generation_kwh",
+          "annual_p10_kwh",
+          "annual_p90_kwh",
+          "monthly_forecast",
+          "confidence",
+          "notes"
+        ],
+        "title": "SolarForecastResponse"
+      },
+      "SolarPreferences": {
+        "properties": {
+          "tilt_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tilt Deg",
+            "description": "Empty = best tilt for the latitude"
+          },
+          "azimuth_deg": {
+            "type": "number",
+            "maximum": 360.0,
+            "minimum": 0.0,
+            "title": "Azimuth Deg",
+            "description": "180 = facing south",
+            "default": 180
+          },
+          "shading_percent": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": 0.0,
+            "title": "Shading Percent",
+            "default": 0
+          },
+          "degradation_percent_per_year": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Degradation Percent Per Year",
+            "default": 0.5
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "max_savings",
+              "fastest_payback",
+              "max_independence"
+            ],
+            "title": "Goal",
+            "default": "max_savings"
+          },
+          "metering_mode": {
+            "type": "string",
+            "enum": [
+              "net_billing",
+              "net_metering",
+              "none"
+            ],
+            "title": "Metering Mode",
+            "default": "net_billing"
+          },
+          "export_rate_pkr_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Export Rate Pkr Per Kwh"
+          },
+          "inverter_type": {
+            "type": "string",
+            "enum": [
+              "on_grid",
+              "hybrid"
+            ],
+            "title": "Inverter Type",
+            "default": "on_grid"
+          },
+          "battery_kwh": {
+            "type": "number",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Battery Kwh",
+            "default": 0
+          },
+          "load_shedding_hours_per_day": {
+            "type": "number",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Load Shedding Hours Per Day",
+            "default": 0
+          },
+          "roof_area_m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roof Area M2"
+          },
+          "sanctioned_load_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanctioned Load Kw"
+          },
+          "min_system_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min System Kw"
+          },
+          "max_system_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max System Kw"
+          },
+          "cost_per_kw_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Per Kw Pkr",
+            "description": "Turnkey price per kW; overrides the parts"
+          },
+          "battery_pkr_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery Pkr Per Kwh"
+          },
+          "fixed_costs_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Costs Pkr"
+          },
+          "tariff_escalation_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": -10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tariff Escalation Percent"
+          },
+          "discount_rate_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discount Rate Percent"
+          },
+          "analysis_years": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 30.0,
+                "minimum": 5.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Years"
+          },
+          "co2_factor_kg_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Co2 Factor Kg Per Kwh"
+          },
+          "financing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Financing"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SolarPreferences",
+        "description": "User choices for the system. Every field has a sensible default."
+      },
+      "SolarRecommendationRequest": {
+        "properties": {
+          "tilt_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tilt Deg",
+            "description": "Empty = best tilt for the latitude"
+          },
+          "azimuth_deg": {
+            "type": "number",
+            "maximum": 360.0,
+            "minimum": 0.0,
+            "title": "Azimuth Deg",
+            "description": "180 = facing south",
+            "default": 180
+          },
+          "shading_percent": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": 0.0,
+            "title": "Shading Percent",
+            "default": 0
+          },
+          "degradation_percent_per_year": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Degradation Percent Per Year",
+            "default": 0.5
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "max_savings",
+              "fastest_payback",
+              "max_independence"
+            ],
+            "title": "Goal",
+            "default": "max_savings"
+          },
+          "metering_mode": {
+            "type": "string",
+            "enum": [
+              "net_billing",
+              "net_metering",
+              "none"
+            ],
+            "title": "Metering Mode",
+            "default": "net_billing"
+          },
+          "export_rate_pkr_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Export Rate Pkr Per Kwh"
+          },
+          "inverter_type": {
+            "type": "string",
+            "enum": [
+              "on_grid",
+              "hybrid"
+            ],
+            "title": "Inverter Type",
+            "default": "on_grid"
+          },
+          "battery_kwh": {
+            "type": "number",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Battery Kwh",
+            "default": 0
+          },
+          "load_shedding_hours_per_day": {
+            "type": "number",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Load Shedding Hours Per Day",
+            "default": 0
+          },
+          "roof_area_m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roof Area M2"
+          },
+          "sanctioned_load_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanctioned Load Kw"
+          },
+          "min_system_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min System Kw"
+          },
+          "max_system_kw": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max System Kw"
+          },
+          "cost_per_kw_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Per Kw Pkr",
+            "description": "Turnkey price per kW; overrides the parts"
+          },
+          "battery_pkr_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Battery Pkr Per Kwh"
+          },
+          "fixed_costs_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Costs Pkr"
+          },
+          "tariff_escalation_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": -10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tariff Escalation Percent"
+          },
+          "discount_rate_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discount Rate Percent"
+          },
+          "analysis_years": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 30.0,
+                "minimum": 5.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Years"
+          },
+          "co2_factor_kg_per_kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 2.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Co2 Factor Kg Per Kwh"
+          },
+          "financing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Financing"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "location_city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location City"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/PropertyType",
+            "default": "house"
+          },
+          "monthly_consumption_kwh": {
+            "type": "number",
+            "maximum": 100000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Monthly Consumption Kwh",
+            "description": "Average month"
+          },
+          "monthly_profile_kwh": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Profile Kwh",
+            "description": "12 values, Jan..Dec"
+          },
+          "daytime_share": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daytime Share"
+          },
+          "current_monthly_bill_pkr": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Monthly Bill Pkr",
+            "description": "For reference only"
+          },
+          "customer_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "residential",
+                  "commercial",
+                  "small_business"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Type"
+          },
+          "disco": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disco"
+          },
+          "is_protected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Protected"
+          },
+          "connection_phase": {
+            "type": "string",
+            "enum": [
+              "single",
+              "three"
+            ],
+            "title": "Connection Phase",
+            "default": "single"
+          },
+          "is_tax_filer": {
+            "type": "boolean",
+            "title": "Is Tax Filer",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "monthly_consumption_kwh"
+        ],
+        "title": "SolarRecommendationRequest"
+      },
+      "SolarRecommendationResponse": {
+        "properties": {
+          "location": {
+            "$ref": "#/components/schemas/ResolvedLocation"
+          },
+          "location_city": {
+            "type": "string",
+            "title": "Location City"
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "max_savings",
+              "fastest_payback",
+              "max_independence"
+            ],
+            "title": "Goal"
+          },
+          "metering_mode": {
+            "type": "string",
+            "enum": [
+              "net_billing",
+              "net_metering",
+              "none"
+            ],
+            "title": "Metering Mode"
+          },
+          "recommended_system_kw": {
+            "type": "number",
+            "title": "Recommended System Kw"
+          },
+          "battery_kwh": {
+            "type": "number",
+            "title": "Battery Kwh"
+          },
+          "panel_count": {
+            "type": "integer",
+            "title": "Panel Count"
+          },
+          "roof_area_needed_m2": {
+            "type": "number",
+            "title": "Roof Area Needed M2"
+          },
+          "expected_generation_kwh": {
+            "type": "number",
+            "title": "Expected Generation Kwh"
+          },
+          "usable_generation_kwh": {
+            "type": "number",
+            "title": "Usable Generation Kwh"
+          },
+          "exported_kwh": {
+            "type": "number",
+            "title": "Exported Kwh"
+          },
+          "current_monthly_bill_pkr": {
+            "type": "number",
+            "title": "Current Monthly Bill Pkr"
+          },
+          "estimated_bill_after_solar_pkr": {
+            "type": "number",
+            "title": "Estimated Bill After Solar Pkr"
+          },
+          "monthly_savings_pkr": {
+            "type": "number",
+            "title": "Monthly Savings Pkr"
+          },
+          "annual_savings_pkr": {
+            "type": "number",
+            "title": "Annual Savings Pkr"
+          },
+          "system_cost_pkr": {
+            "type": "number",
+            "title": "System Cost Pkr"
+          },
+          "cost_breakdown": {
+            "$ref": "#/components/schemas/CostBreakdown"
+          },
+          "payback_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payback Years"
+          },
+          "roi_percent": {
+            "type": "number",
+            "title": "Roi Percent"
+          },
+          "npv_pkr": {
+            "type": "number",
+            "title": "Npv Pkr"
+          },
+          "irr_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Irr Percent"
+          },
+          "lifetime_savings_pkr": {
+            "type": "number",
+            "title": "Lifetime Savings Pkr"
+          },
+          "self_sufficiency": {
+            "type": "number",
+            "title": "Self Sufficiency"
+          },
+          "grid_dependency": {
+            "type": "number",
+            "title": "Grid Dependency"
+          },
+          "co2_avoided_kg_month": {
+            "type": "number",
+            "title": "Co2 Avoided Kg Month"
+          },
+          "co2_avoided_kg_year": {
+            "type": "number",
+            "title": "Co2 Avoided Kg Year"
+          },
+          "backup_hours": {
+            "type": "number",
+            "title": "Backup Hours"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/SolarCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "monthly_detail": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlySolarDetail"
+            },
+            "type": "array",
+            "title": "Monthly Detail"
+          },
+          "cash_flow": {
+            "items": {
+              "$ref": "#/components/schemas/CashFlowYear"
+            },
+            "type": "array",
+            "title": "Cash Flow"
+          },
+          "battery_options": {
+            "items": {
+              "$ref": "#/components/schemas/BatteryOption"
+            },
+            "type": "array",
+            "title": "Battery Options"
+          },
+          "loan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LoanSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assumptions": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Assumptions"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location",
+          "location_city",
+          "goal",
+          "metering_mode",
+          "recommended_system_kw",
+          "battery_kwh",
+          "panel_count",
+          "roof_area_needed_m2",
+          "expected_generation_kwh",
+          "usable_generation_kwh",
+          "exported_kwh",
+          "current_monthly_bill_pkr",
+          "estimated_bill_after_solar_pkr",
+          "monthly_savings_pkr",
+          "annual_savings_pkr",
+          "system_cost_pkr",
+          "cost_breakdown",
+          "payback_years",
+          "roi_percent",
+          "npv_pkr",
+          "irr_percent",
+          "lifetime_savings_pkr",
+          "self_sufficiency",
+          "grid_dependency",
+          "co2_avoided_kg_month",
+          "co2_avoided_kg_year",
+          "backup_hours",
+          "reasons",
+          "candidates",
+          "monthly_detail",
+          "cash_flow",
+          "battery_options",
+          "loan",
+          "assumptions",
+          "notes"
+        ],
+        "title": "SolarRecommendationResponse"
+      },
+      "TariffLineItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "amount_pkr": {
+            "type": "number",
+            "title": "Amount Pkr"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "official",
+              "assumed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "amount_pkr",
+          "status"
+        ],
+        "title": "TariffLineItem"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

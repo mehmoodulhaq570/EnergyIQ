@@ -1,0 +1,45 @@
+{
+  "status": "assumed",
+  "source": "Typical Pakistani electricity bill components. Rates are planning assumptions; check the latest NEPRA/FBR notifications.",
+  "items": {
+    "fpa": {
+      "label": "Fuel price adjustment (FPA)",
+      "status": "assumed",
+      "note": "Per-unit, set per company in discos.json"
+    },
+    "qta_pkr_per_kwh": {
+      "value": 0.0,
+      "label": "Quarterly tariff adjustment (QTA)",
+      "status": "assumed"
+    },
+    "electricity_duty_percent": {
+      "value": 1.5,
+      "label": "Electricity duty",
+      "status": "assumed",
+      "applies_to": "energy charge"
+    },
+    "gst_percent": {
+      "value": 18.0,
+      "label": "GST",
+      "status": "assumed",
+      "applies_to": "energy + fixed + FPA + QTA"
+    },
+    "tv_fee_pkr": {
+      "value": 35.0,
+      "label": "PTV fee",
+      "status": "assumed"
+    },
+    "meter_rent_pkr": {
+      "single_phase": 25.0,
+      "three_phase": 75.0,
+      "label": "Meter rent",
+      "status": "assumed"
+    },
+    "withholding_tax": {
+      "threshold_pkr": 25000,
+      "non_filer_percent": 7.5,
+      "label": "Income tax (non-filer)",
+      "status": "assumed"
+    }
+  }
+}

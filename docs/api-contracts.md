@@ -1,154 +1,96 @@
-# API Contracts
+# API contracts
 
-## Phase 0
+Base path `/api/v1`. The full, always-current schema is in `frontend/lib/openapi.json`
+(regenerate with `python backend/scripts/export_openapi.py`) and at `/docs` when the
+backend runs outside production.
 
-### `GET /api/v1/health`
+Money is in Pakistani rupees (`*_pkr`), energy in kWh, power in kW. Errors use FastAPI's
+`{"detail": ...}` shape: a string, or a list of field errors for 422.
 
-Response:
+## Auth
 
-```json
-{
-  "status": "ok",
-  "service": "energyiq-backend",
-  "phase": "Phase 0 - Project Foundation"
-}
-```
+Send `Authorization: Bearer <Supabase access token>` to save and read your own data. Without
+a token the calculators work and nothing is saved. A token that fails to verify gives 401
+(never silently anonymous). Routes that need an account return 503 when Supabase isn't set up.
 
-## Phase 1
+## Routes
 
-### `GET /api/v1/locations`
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| GET | `/health` | – | Status, version, Supabase, advisor provider, solar model |
+| GET | `/locations` | – | 20 cities with DISCO and climate zone |
+| GET | `/locations/resolve?latitude=&longitude=` | – | Nearest city for a point in Pakistan |
+| GET | `/appliances` | – | Appliance catalog (power, hours, duty cycle, season profile) |
+| GET | `/discos` | – | Electricity companies |
+| POST | `/energy-profiles/preview` | – | Validate a profile and show how it will be read |
+| POST | `/consumption/estimate` | – | 12-month consumption profile |
+| POST | `/bills/estimate` | – | Bill for given units: line items, slab warning |
+| POST | `/bills/reverse` | – | Units from a bill amount |
+| POST | `/solar/forecast` | – | Monthly generation for a system size, P10/P90 |
+| POST | `/recommendations/solar` | – | Best system size and financials |
+| POST | `/analysis` | optional | Whole pipeline in one call; saved when signed in |
+| GET | `/analyses` | required | Your saved analyses (summaries) |
+| GET | `/analyses/{id}` | required | One saved analysis |
+| DELETE | `/analyses/{id}` | required | Delete it |
+| POST | `/analyses/{id}/share` | required | Create a share token |
+| DELETE | `/analyses/{id}/share` | required | Stop sharing |
+| GET | `/shared/{token}` | – | Read-only shared analysis (no id exposed) |
+| POST | `/advisor/chat` | optional | One advisor answer |
+| POST | `/advisor/chat/stream` | optional | Same, as server-sent events |
+| GET | `/advisor/sessions/{id}` | required | Saved chat messages |
+| GET | `/me` | required | The signed-in user |
 
-Returns supported Pakistani cities with province and coordinates.
-
-### `GET /api/v1/appliances`
-
-Returns the starter appliance catalog with default power, typical usage, and efficiency factor.
-
-### `POST /api/v1/energy-profiles/preview`
-
-Request:
-
-```json
-{
-  "location_city": "Lahore",
-  "property_type": "house",
-  "input_mode": "appliances",
-  "monthly_bill_pkr": null,
-  "monthly_kwh": null,
-  "appliances": [
-    {
-      "appliance_key": "air_conditioner",
-      "quantity": 2,
-      "hours_per_day": 8,
-      "power_w": 1500
-    }
-  ]
-}
-```
-
-## Phase 2
-
-### `POST /api/v1/consumption/estimate`
-
-Uses the same profile request shape as `energy-profiles/preview`, then returns the estimated daily/monthly kWh and appliance-level breakdown where available.
-
-For bill-only input, Phase 2 uses a temporary `55 PKR/kWh` fallback. Phase 3 will replace this with the tariff engine.
-
-## Phase 3
-
-### `POST /api/v1/bills/estimate`
-
-Request:
+## POST /analysis
 
 ```json
 {
-  "monthly_kwh": 877.86,
-  "customer_type": "residential",
-  "is_protected": null,
-  "include_placeholders": true
-}
-```
-
-Response includes the selected slab, rate, fixed charge, energy charge, subtotal, estimated bill, and a `+10%` consumption forecast.
-
-Tariff source: IESCO Tariff Guide, S.R.O No. 279(I)/2026, February 2026.
-
-## Phase 4
-
-### `POST /api/v1/solar/forecast`
-
-Request:
-
-```json
-{
-  "location_city": "Lahore",
-  "system_capacity_kw": 7
-}
-```
-
-Response includes city coordinates, peak sun hours, performance ratio, expected monthly generation, annual generation, and 12-month forecast points.
-
-Phase 4 starts with a rule-based solar baseline. NASA POWER/PVGIS data and XGBoost/Joblib artifacts can later calibrate or replace this forecast while keeping the API stable.
-
-## Phase 5
-
-### `POST /api/v1/recommendations/solar`
-
-Request:
-
-```json
-{
-  "location_city": "Lahore",
-  "monthly_consumption_kwh": 877.86,
-  "current_monthly_bill_pkr": 49240,
-  "customer_type": "residential",
-  "cost_per_kw_pkr": 190000,
-  "max_offset_ratio": 0.95,
-  "co2_factor_kg_per_kwh": 0.42
-}
-```
-
-Response includes recommended capacity, candidate comparison, bill after solar, monthly/annual savings, payback, ROI, and CO2 avoided.
-
-## Phase 7
-
-### `POST /api/v1/advisor/chat`
-
-Request:
-
-```json
-{
-  "question": "Why do I need this solar size?",
-  "context": {
+  "title": "Our house",
+  "save": true,
+  "profile": {
     "location_city": "Lahore",
     "property_type": "house",
-    "input_mode": "appliances",
-    "monthly_consumption_kwh": 877.86,
-    "estimated_bill_pkr": 49240,
-    "recommended_solar_kw": 7,
-    "expected_solar_generation_kwh": 835.38,
-    "bill_after_solar_pkr": 8200,
-    "monthly_savings_pkr": 41040,
-    "annual_savings_pkr": 492480,
-    "payback_years": 2.7,
-    "roi_percent": 37,
-    "co2_avoided_kg_year": 4210
+    "input_mode": "monthly_bill",
+    "monthly_bill_pkr": 18000,
+    "reference_month": 7,
+    "is_protected": null,
+    "connection_phase": "single",
+    "is_tax_filer": true
+  },
+  "solar": {
+    "goal": "max_savings",
+    "metering_mode": "net_billing",
+    "battery_kwh": 0,
+    "roof_area_m2": 40,
+    "financing": { "down_payment_percent": 20, "markup_percent": 18, "tenure_years": 5 }
   }
 }
 ```
 
-Response includes the selected provider, answer, grounded fields, and notes. If no Gemini/Qwen key is configured, EnergyIQ uses a deterministic fallback advisor.
+`input_mode` is one of `monthly_bill`, `monthly_kwh`, `appliances` (with `appliances:
+[{appliance_key, quantity, hours_per_day, power_w?}]`) or `history` (with `history:
+[{month, kwh | bill_pkr}]`). Instead of `location_city`, send `latitude` and `longitude`.
 
-Response:
+The response (`AnalysisResponse`) contains `readiness`, `consumption`, `bill`,
+`yearly_bill_pkr`, `average_monthly_bill_pkr`, `solar_forecast`, `recommendation` (with
+`candidates`, `monthly_detail`, `cash_flow`, `battery_options`, `loan`, `cost_breakdown`,
+`reasons`, `assumptions`), `advisor_context`, and `id`/`saved`/`share_token`/`created_at`.
 
-```json
-{
-  "location_city": "Lahore",
-  "property_type": "house",
-  "input_mode": "appliances",
-  "data_readiness_score": 85,
-  "next_engine": "Energy Consumption Engine",
-  "message": "Energy profile accepted. Phase 2 will convert this into a real consumption estimate.",
-  "accepted_appliances": 1
-}
+## Advisor streaming
+
+`POST /advisor/chat/stream` takes `{question, context, history?, language?, analysis_id?,
+session_id?}` and returns `text/event-stream`:
+
 ```
+event: meta   data: {"event":"meta","provider":"gemini"}
+event: token  data: {"event":"token","text":"EnergyIQ "}
+event: done   data: {"event":"done","replace":false,"answer":"...","grounded":true,
+                     "tools_used":[],"session_id":null, ...}
+```
+
+When `replace` is true, the client must show `answer` instead of the streamed text: the
+streamed answer used a number EnergyIQ could not confirm.
+
+## Limits
+
+120 requests a minute per client (20 for the advisor), 256 KB request bodies. Over the
+limit: 429 with `Retry-After`.

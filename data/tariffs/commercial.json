@@ -7,8 +7,9 @@
   "effective_period": "2026",
   "calculation_method": "flat_rate_plus_fixed_charge",
   "notes": [
-    "Base tariff only. Fuel price adjustment, quarterly tariff adjustment, GST, TV fee, meter rent, and other bill line items are not included yet.",
-    "MVP maps small_business to commercial sanctioned load up to 5 kW."
+    "Base tariff from the IESCO tariff guide (NEPRA uniform tariff).",
+    "Small business maps to commercial A-2 with sanctioned load up to 5 kW.",
+    "Additional charges come from bill_charges.json and discos.json."
   ],
   "slabs": [
     {

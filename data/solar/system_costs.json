@@ -1,0 +1,28 @@
+{
+  "status": "assumed",
+  "source": "Typical Pakistani installer prices (planning assumptions). Override any value in the request.",
+  "currency": "PKR",
+  "panels_pkr_per_w": 28,
+  "inverter_pkr_per_kw": {
+    "on_grid": 30000,
+    "hybrid": 42000
+  },
+  "structure_and_wiring_pkr_per_kw": 25000,
+  "installation_pkr_per_kw": 12000,
+  "fixed_costs_pkr": 60000,
+  "battery_pkr_per_kwh": 40000,
+  "battery_usable_fraction": 0.9,
+  "battery_round_trip_efficiency": 0.92,
+  "battery_life_years": 10,
+  "inverter_replacement_year": 12,
+  "inverter_replacement_fraction": 0.8,
+  "annual_maintenance_percent": 1.0,
+  "roof_area_m2_per_kw": 6.5,
+  "export_rate_pkr_per_kwh": 10.0,
+  "tariff_escalation_percent_per_year": 8.0,
+  "discount_rate_percent": 12.0,
+  "analysis_years": 25,
+  "grid_co2_kg_per_kwh": 0.42,
+  "max_offset_of_yearly_use": 1.2,
+  "export_rate_note": "Buyback rate stays flat; it does not rise with the retail tariff."
+}

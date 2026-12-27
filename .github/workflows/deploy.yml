@@ -1,0 +1,90 @@
+# Manual deploy to an Alibaba Cloud ECS server through Container Registry (ACR).
+# Runs only when started by hand from the Actions tab. Setup: docs/deploy-alibaba.md
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag (defaults to the commit SHA)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      IMAGE_PREFIX: ${{ vars.ACR_REGISTRY }}/${{ vars.ACR_NAMESPACE }}
+      TAG: ${{ inputs.tag || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        run: |
+          for name in ACR_REGISTRY ACR_NAMESPACE DOMAIN; do
+            [ -n "$(eval echo \$VAR_$name)" ] || { echo "Missing repository variable $name"; exit 1; }
+          done
+        env:
+          VAR_ACR_REGISTRY: ${{ vars.ACR_REGISTRY }}
+          VAR_ACR_NAMESPACE: ${{ vars.ACR_NAMESPACE }}
+          VAR_DOMAIN: ${{ vars.DOMAIN }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.ACR_REGISTRY }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE_PREFIX }}/energyiq-backend:${{ env.TAG }}
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: true
+          tags: ${{ env.IMAGE_PREFIX }}/energyiq-frontend:${{ env.TAG }}
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://${{ vars.DOMAIN }}
+            NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+      - name: Roll out on the server
+        env:
+          SSH_KEY: ${{ secrets.ECS_SSH_KEY }}
+          HOST: ${{ secrets.ECS_HOST }}
+          USER: ${{ secrets.ECS_USER }}
+          KNOWN_HOSTS: ${{ secrets.ECS_KNOWN_HOSTS }}
+          APP_DIR: ${{ vars.ECS_APP_DIR || '/opt/energyiq' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy "$USER@$HOST" \
+            "cd '$APP_DIR' && git fetch --quiet origin && git checkout --quiet '${{ github.sha }}' && \
+             sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=$TAG/' deploy/.env.prod && \
+             docker compose --env-file deploy/.env.prod -f docker/docker-compose.prod.yml pull backend frontend && \
+             docker compose --env-file deploy/.env.prod -f docker/docker-compose.prod.yml up -d --no-build && \
+             docker image prune -f"
+
+      - name: Check the site
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "https://${{ vars.DOMAIN }}/api/v1/health"; then exit 0; fi
+            sleep 6
+          done
+          echo "Health check failed"; exit 1
