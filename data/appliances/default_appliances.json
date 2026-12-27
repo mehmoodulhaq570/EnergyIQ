@@ -1,107 +1,453 @@
 [
   {
-    "key": "air_conditioner",
-    "name": "Air Conditioner",
+    "key": "ac_inverter_1_ton",
+    "name": "Inverter AC (1 ton)",
+    "category": "cooling",
+    "default_power_w": 1000,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.6,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
+  },
+  {
+    "key": "ac_inverter_1_5_ton",
+    "name": "Inverter AC (1.5 ton)",
+    "category": "cooling",
     "default_power_w": 1500,
     "typical_hours_per_day": 8,
-    "efficiency_factor": 1.0
+    "duty_cycle": 0.6,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
+  },
+  {
+    "key": "ac_inverter_2_ton",
+    "name": "Inverter AC (2 ton)",
+    "category": "cooling",
+    "default_power_w": 2000,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.6,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
+  },
+  {
+    "key": "air_conditioner",
+    "name": "Non-inverter AC (1.5 ton)",
+    "category": "cooling",
+    "default_power_w": 1800,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.85,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
+  },
+  {
+    "key": "ac_non_inverter_1_ton",
+    "name": "Non-inverter AC (1 ton)",
+    "category": "cooling",
+    "default_power_w": 1200,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.85,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
+  },
+  {
+    "key": "ac_non_inverter_2_ton",
+    "name": "Non-inverter AC (2 ton)",
+    "category": "cooling",
+    "default_power_w": 2400,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.85,
+    "season_profile": "cooling",
+    "daytime_share": 0.45,
+    "used_in": "both"
   },
   {
     "key": "fan",
-    "name": "Fan",
+    "name": "Ceiling fan",
+    "category": "cooling",
     "default_power_w": 75,
-    "typical_hours_per_day": 10,
-    "efficiency_factor": 1.0
+    "typical_hours_per_day": 12,
+    "duty_cycle": 1.0,
+    "season_profile": "fan",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "dc_inverter_fan",
+    "name": "DC inverter fan",
+    "category": "cooling",
+    "default_power_w": 35,
+    "typical_hours_per_day": 12,
+    "duty_cycle": 1.0,
+    "season_profile": "fan",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "pedestal_fan",
+    "name": "Pedestal fan",
+    "category": "cooling",
+    "default_power_w": 60,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 1.0,
+    "season_profile": "fan",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "exhaust_fan",
+    "name": "Exhaust fan",
+    "category": "cooling",
+    "default_power_w": 40,
+    "typical_hours_per_day": 4,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.6,
+    "used_in": "both"
   },
   {
     "key": "desert_cooler",
-    "name": "Desert Cooler",
+    "name": "Air cooler",
+    "category": "cooling",
     "default_power_w": 250,
     "typical_hours_per_day": 10,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "cooling",
+    "daytime_share": 0.55,
+    "used_in": "both"
   },
   {
     "key": "refrigerator",
     "name": "Refrigerator",
+    "category": "kitchen",
     "default_power_w": 200,
     "typical_hours_per_day": 24,
-    "efficiency_factor": 0.35
+    "duty_cycle": 0.35,
+    "season_profile": "flat_summer_heavy",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "inverter_refrigerator",
+    "name": "Inverter refrigerator",
+    "category": "kitchen",
+    "default_power_w": 150,
+    "typical_hours_per_day": 24,
+    "duty_cycle": 0.3,
+    "season_profile": "flat_summer_heavy",
+    "daytime_share": 0.5,
+    "used_in": "both"
   },
   {
     "key": "deep_freezer",
-    "name": "Deep Freezer",
+    "name": "Deep freezer",
+    "category": "kitchen",
     "default_power_w": 250,
     "typical_hours_per_day": 24,
-    "efficiency_factor": 0.40
+    "duty_cycle": 0.4,
+    "season_profile": "flat_summer_heavy",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "water_dispenser",
+    "name": "Water dispenser",
+    "category": "kitchen",
+    "default_power_w": 500,
+    "typical_hours_per_day": 24,
+    "duty_cycle": 0.15,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "microwave",
+    "name": "Microwave oven",
+    "category": "kitchen",
+    "default_power_w": 1000,
+    "typical_hours_per_day": 0.3,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "electric_kettle",
+    "name": "Electric kettle",
+    "category": "kitchen",
+    "default_power_w": 1500,
+    "typical_hours_per_day": 0.3,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "home"
+  },
+  {
+    "key": "electric_oven",
+    "name": "Electric oven",
+    "category": "kitchen",
+    "default_power_w": 2000,
+    "typical_hours_per_day": 0.5,
+    "duty_cycle": 0.7,
+    "season_profile": "flat",
+    "daytime_share": 0.4,
+    "used_in": "both"
   },
   {
     "key": "television",
     "name": "Television",
+    "category": "entertainment",
     "default_power_w": 100,
     "typical_hours_per_day": 5,
-    "efficiency_factor": 1.0
-  },
-  {
-    "key": "washing_machine",
-    "name": "Washing Machine",
-    "default_power_w": 500,
-    "typical_hours_per_day": 1,
-    "efficiency_factor": 1.0
-  },
-  {
-    "key": "iron",
-    "name": "Iron",
-    "default_power_w": 1200,
-    "typical_hours_per_day": 0.5,
-    "efficiency_factor": 1.0
-  },
-  {
-    "key": "water_pump",
-    "name": "Water Pump",
-    "default_power_w": 750,
-    "typical_hours_per_day": 2,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.3,
+    "used_in": "home"
   },
   {
     "key": "laptop",
     "name": "Laptop",
+    "category": "office",
     "default_power_w": 65,
     "typical_hours_per_day": 6,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.6,
+    "used_in": "both"
+  },
+  {
+    "key": "desktop_pc",
+    "name": "Desktop computer",
+    "category": "office",
+    "default_power_w": 250,
+    "typical_hours_per_day": 6,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.6,
+    "used_in": "both"
   },
   {
     "key": "wifi_router",
-    "name": "WiFi Router",
+    "name": "Wi-Fi router",
+    "category": "office",
     "default_power_w": 15,
     "typical_hours_per_day": 24,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "both"
   },
   {
     "key": "led_light",
-    "name": "LED Light",
+    "name": "LED light",
+    "category": "lighting",
     "default_power_w": 12,
     "typical_hours_per_day": 6,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.1,
+    "used_in": "both"
   },
   {
     "key": "tube_light",
-    "name": "Tube Light",
+    "name": "Tube light",
+    "category": "lighting",
     "default_power_w": 40,
     "typical_hours_per_day": 6,
-    "efficiency_factor": 1.0
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.1,
+    "used_in": "both"
   },
   {
-    "key": "electric_kettle",
-    "name": "Electric Kettle",
+    "key": "energy_saver",
+    "name": "Energy saver bulb",
+    "category": "lighting",
+    "default_power_w": 25,
+    "typical_hours_per_day": 6,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.1,
+    "used_in": "both"
+  },
+  {
+    "key": "washing_machine",
+    "name": "Washing machine",
+    "category": "laundry",
+    "default_power_w": 500,
+    "typical_hours_per_day": 1,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.7,
+    "used_in": "home"
+  },
+  {
+    "key": "iron",
+    "name": "Iron",
+    "category": "laundry",
+    "default_power_w": 1200,
+    "typical_hours_per_day": 0.5,
+    "duty_cycle": 0.6,
+    "season_profile": "flat",
+    "daytime_share": 0.6,
+    "used_in": "home"
+  },
+  {
+    "key": "water_pump",
+    "name": "Water pump (1 hp)",
+    "category": "water",
+    "default_power_w": 750,
+    "typical_hours_per_day": 2,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.7,
+    "used_in": "both"
+  },
+  {
+    "key": "electric_geyser",
+    "name": "Electric water heater",
+    "category": "water",
+    "default_power_w": 2000,
+    "typical_hours_per_day": 2,
+    "duty_cycle": 0.8,
+    "season_profile": "heating",
+    "daytime_share": 0.3,
+    "used_in": "home"
+  },
+  {
+    "key": "instant_geyser",
+    "name": "Instant water heater",
+    "category": "water",
+    "default_power_w": 3000,
+    "typical_hours_per_day": 0.5,
+    "duty_cycle": 1.0,
+    "season_profile": "heating",
+    "daytime_share": 0.3,
+    "used_in": "home"
+  },
+  {
+    "key": "electric_heater",
+    "name": "Electric room heater",
+    "category": "heating",
     "default_power_w": 1500,
-    "typical_hours_per_day": 0.3,
-    "efficiency_factor": 1.0
+    "typical_hours_per_day": 5,
+    "duty_cycle": 0.8,
+    "season_profile": "heating",
+    "daytime_share": 0.3,
+    "used_in": "home"
   },
   {
-    "key": "microwave",
-    "name": "Microwave Oven",
-    "default_power_w": 1000,
-    "typical_hours_per_day": 0.3,
-    "efficiency_factor": 1.0
+    "key": "ups_charging",
+    "name": "UPS / inverter battery charging",
+    "category": "backup",
+    "default_power_w": 300,
+    "typical_hours_per_day": 4,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.3,
+    "used_in": "both"
+  },
+  {
+    "key": "ev_charger",
+    "name": "Electric car charger (7 kW)",
+    "category": "transport",
+    "default_power_w": 7000,
+    "typical_hours_per_day": 2,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.3,
+    "used_in": "home"
+  },
+  {
+    "key": "ev_bike_charger",
+    "name": "Electric bike charger",
+    "category": "transport",
+    "default_power_w": 500,
+    "typical_hours_per_day": 3,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.3,
+    "used_in": "home"
+  },
+  {
+    "key": "hair_dryer",
+    "name": "Hair dryer",
+    "category": "personal",
+    "default_power_w": 1200,
+    "typical_hours_per_day": 0.2,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "home"
+  },
+  {
+    "key": "commercial_freezer",
+    "name": "Commercial chiller / freezer",
+    "category": "business",
+    "default_power_w": 800,
+    "typical_hours_per_day": 24,
+    "duty_cycle": 0.5,
+    "season_profile": "flat_summer_heavy",
+    "daytime_share": 0.5,
+    "used_in": "business"
+  },
+  {
+    "key": "pos_terminal",
+    "name": "POS terminal and printer",
+    "category": "business",
+    "default_power_w": 60,
+    "typical_hours_per_day": 12,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.8,
+    "used_in": "business"
+  },
+  {
+    "key": "air_compressor",
+    "name": "Air compressor",
+    "category": "business",
+    "default_power_w": 2200,
+    "typical_hours_per_day": 3,
+    "duty_cycle": 0.7,
+    "season_profile": "flat",
+    "daytime_share": 0.9,
+    "used_in": "business"
+  },
+  {
+    "key": "sewing_machine",
+    "name": "Industrial sewing machine",
+    "category": "business",
+    "default_power_w": 400,
+    "typical_hours_per_day": 8,
+    "duty_cycle": 0.6,
+    "season_profile": "flat",
+    "daytime_share": 0.9,
+    "used_in": "business"
+  },
+  {
+    "key": "cctv_system",
+    "name": "CCTV system",
+    "category": "business",
+    "default_power_w": 60,
+    "typical_hours_per_day": 24,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.5,
+    "used_in": "both"
+  },
+  {
+    "key": "signage_lights",
+    "name": "Shop signage lights",
+    "category": "business",
+    "default_power_w": 150,
+    "typical_hours_per_day": 6,
+    "duty_cycle": 1.0,
+    "season_profile": "flat",
+    "daytime_share": 0.0,
+    "used_in": "business"
   }
 ]

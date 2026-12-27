@@ -1,0 +1,62 @@
+{
+  "source": "NEPRA uniform tariff applies to all public DISCOs and K-Electric. Per-company fuel adjustments differ month to month.",
+  "status": "assumed",
+  "note": "FPA and QTA values are planning assumptions. Update them from the latest NEPRA decisions before relying on exact bills.",
+  "companies": [
+    {
+      "code": "LESCO",
+      "name": "Lahore Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "IESCO",
+      "name": "Islamabad Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "FESCO",
+      "name": "Faisalabad Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "MEPCO",
+      "name": "Multan Electric Power Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "GEPCO",
+      "name": "Gujranwala Electric Power Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "PESCO",
+      "name": "Peshawar Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "HESCO",
+      "name": "Hyderabad Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "SEPCO",
+      "name": "Sukkur Electric Power Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "QESCO",
+      "name": "Quetta Electric Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "TESCO",
+      "name": "Tribal Areas Electricity Supply Company",
+      "fpa_pkr_per_kwh": 0.0
+    },
+    {
+      "code": "KE",
+      "name": "K-Electric",
+      "fpa_pkr_per_kwh": 0.0
+    }
+  ]
+}

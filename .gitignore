@@ -35,3 +35,13 @@ Thumbs.db
 .vscode/
 .qoder/*
 
+
+# ML data downloads
+ml/data/raw/
+ml/data/processed/
+
+# Test output
+frontend/test-results/
+frontend/playwright-report/
+.coverage
+coverage.xml

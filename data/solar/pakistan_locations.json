@@ -1,13 +1,162 @@
 [
-  { "city": "Lahore", "province": "Punjab", "latitude": 31.5204, "longitude": 74.3587 },
-  { "city": "Karachi", "province": "Sindh", "latitude": 24.8607, "longitude": 67.0011 },
-  { "city": "Islamabad", "province": "Islamabad Capital Territory", "latitude": 33.6844, "longitude": 73.0479 },
-  { "city": "Rawalpindi", "province": "Punjab", "latitude": 33.5651, "longitude": 73.0169 },
-  { "city": "Faisalabad", "province": "Punjab", "latitude": 31.4504, "longitude": 73.1350 },
-  { "city": "Multan", "province": "Punjab", "latitude": 30.1575, "longitude": 71.5249 },
-  { "city": "Peshawar", "province": "Khyber Pakhtunkhwa", "latitude": 34.0151, "longitude": 71.5249 },
-  { "city": "Quetta", "province": "Balochistan", "latitude": 30.1798, "longitude": 66.9750 },
-  { "city": "Hyderabad", "province": "Sindh", "latitude": 25.3960, "longitude": 68.3578 },
-  { "city": "Abbottabad", "province": "Khyber Pakhtunkhwa", "latitude": 34.1688, "longitude": 73.2215 },
-  { "city": "Gwadar", "province": "Balochistan", "latitude": 25.1264, "longitude": 62.3225 }
+  {
+    "city": "Lahore",
+    "province": "Punjab",
+    "latitude": 31.5204,
+    "longitude": 74.3587,
+    "disco": "LESCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Karachi",
+    "province": "Sindh",
+    "latitude": 24.8607,
+    "longitude": 67.0011,
+    "disco": "KE",
+    "climate_zone": "hot_humid"
+  },
+  {
+    "city": "Islamabad",
+    "province": "Islamabad Capital Territory",
+    "latitude": 33.6844,
+    "longitude": 73.0479,
+    "disco": "IESCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Rawalpindi",
+    "province": "Punjab",
+    "latitude": 33.5651,
+    "longitude": 73.0169,
+    "disco": "IESCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Faisalabad",
+    "province": "Punjab",
+    "latitude": 31.4504,
+    "longitude": 73.135,
+    "disco": "FESCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Multan",
+    "province": "Punjab",
+    "latitude": 30.1575,
+    "longitude": 71.5249,
+    "disco": "MEPCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Peshawar",
+    "province": "Khyber Pakhtunkhwa",
+    "latitude": 34.0151,
+    "longitude": 71.5249,
+    "disco": "PESCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Quetta",
+    "province": "Balochistan",
+    "latitude": 30.1798,
+    "longitude": 66.975,
+    "disco": "QESCO",
+    "climate_zone": "cold"
+  },
+  {
+    "city": "Hyderabad",
+    "province": "Sindh",
+    "latitude": 25.396,
+    "longitude": 68.3578,
+    "disco": "HESCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Abbottabad",
+    "province": "Khyber Pakhtunkhwa",
+    "latitude": 34.1688,
+    "longitude": 73.2215,
+    "disco": "PESCO",
+    "climate_zone": "cold"
+  },
+  {
+    "city": "Gwadar",
+    "province": "Balochistan",
+    "latitude": 25.1264,
+    "longitude": 62.3225,
+    "disco": "QESCO",
+    "climate_zone": "hot_humid"
+  },
+  {
+    "city": "Gujranwala",
+    "province": "Punjab",
+    "latitude": 32.1877,
+    "longitude": 74.1945,
+    "disco": "GEPCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Sialkot",
+    "province": "Punjab",
+    "latitude": 32.4945,
+    "longitude": 74.5229,
+    "disco": "GEPCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Bahawalpur",
+    "province": "Punjab",
+    "latitude": 29.3956,
+    "longitude": 71.6836,
+    "disco": "MEPCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Sargodha",
+    "province": "Punjab",
+    "latitude": 32.0836,
+    "longitude": 72.6711,
+    "disco": "FESCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Sukkur",
+    "province": "Sindh",
+    "latitude": 27.7052,
+    "longitude": 68.8574,
+    "disco": "SEPCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Larkana",
+    "province": "Sindh",
+    "latitude": 27.557,
+    "longitude": 68.2264,
+    "disco": "SEPCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Mardan",
+    "province": "Khyber Pakhtunkhwa",
+    "latitude": 34.1986,
+    "longitude": 72.0404,
+    "disco": "PESCO",
+    "climate_zone": "composite"
+  },
+  {
+    "city": "Dera Ismail Khan",
+    "province": "Khyber Pakhtunkhwa",
+    "latitude": 31.8314,
+    "longitude": 70.9019,
+    "disco": "PESCO",
+    "climate_zone": "hot_dry"
+  },
+  {
+    "city": "Parachinar",
+    "province": "Khyber Pakhtunkhwa",
+    "latitude": 33.8992,
+    "longitude": 70.1008,
+    "disco": "TESCO",
+    "climate_zone": "cold"
+  }
 ]

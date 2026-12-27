@@ -1,0 +1,13 @@
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+!**/.env.example
+.git
+ml/data/raw
+ml/data/processed
+frontend/test-results
+frontend/playwright-report

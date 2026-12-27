@@ -4,6 +4,8 @@ from pydantic import BaseModel
 class HealthResponse(BaseModel):
     status: str
     service: str
-    phase: str
+    version: str
+    environment: str
     supabase: str = "not_configured"
-    tables: list[str] | None = None
+    advisor_provider: str = "fallback"
+    solar_model: str = "baseline"

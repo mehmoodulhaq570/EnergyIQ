@@ -7,9 +7,10 @@
   "effective_period": "2026",
   "calculation_method": "single_applicable_slab_plus_fixed_charge",
   "notes": [
-    "Base tariff only. Fuel price adjustment, quarterly tariff adjustment, GST, TV fee, meter rent, and other bill line items are not included yet.",
-    "Protected consumers are normally determined by recent consumption history. MVP defaults to protected only when monthly units are 200 or below unless explicitly overridden.",
-    "For unprotected residential consumers, the applicable slab rate is applied to all units in this MVP calculator."
+    "Base tariff from the IESCO tariff guide. The NEPRA uniform tariff applies the same base rates to every public DISCO and K-Electric.",
+    "Protected status needs 6 consecutive months at 200 units or less. Without that history, EnergyIQ treats 200 units or less as protected unless told otherwise.",
+    "Unprotected consumers pay the rate of the slab they fall in on every unit (no slab benefit).",
+    "Additional charges (FPA, QTA, duty, GST, fees) come from bill_charges.json and discos.json."
   ],
   "minimum_monthly_customer_charge": {
     "single_phase": 75,

@@ -1,7 +1,30 @@
 [project]
 name = "energyiq-ai"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Pakistan-focused energy intelligence: consumption, electricity bills, solar sizing and a grounded AI advisor."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend", "ml/notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+ignore = ["E501", "B008", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["E402"]
+"backend/seed_appliances.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = false
+files = ["backend/app"]
