@@ -1,27 +1,37 @@
+[EnergyIQ](../README.md) › [Docs](README.md) › Architecture
+
 # Architecture
 
 EnergyIQ has one rule: **the engines calculate every number; the AI only explains them.**
 
-```
-Browser (Next.js 16, React 19)
-  │  /analyze form → POST /api/v1/analysis
-  │  /results dashboard, /advisor chat (server-sent events)
-  ▼
-FastAPI backend (/api/v1)
-  ├─ ProtectionMiddleware: rate limits, 256 KB body limit, security headers
-  ├─ auth: Supabase JWT (HS256 secret or JWKS), optional; bad token = 401
-  ├─ services/analysis.run_analysis — the full pipeline:
-  │    catalog.resolve_location   city or lat/lon → nearest city, DISCO, climate zone
-  │    consumption                appliances / bill / units / past bills → 12-month profile
-  │    bill                       NEPRA uniform tariff + charges → line items, slab warning
-  │    solar (+ solar_model)      monthly kWh per kW, P10/P90; ML bundle if present
-  │    recommendation + finance   hourly typical-day simulation per month, battery,
-  │                               net billing/metering, 25-year cash flow, NPV, IRR, loan
-  │    readiness                  data-quality score
-  ├─ repository: SupabaseRepository (RLS, per-user client) | InMemoryRepository (dev only)
-  └─ advisor: Gemini or Qwen with what-if tools → grounding check → fallback text
-       ▲
-Supabase Postgres (optional): energy_profiles, analyses, chat_sessions, chat_messages
+```mermaid
+flowchart TB
+    subgraph Browser["Browser — Next.js 16 / React 19"]
+        W["/analyze form"] --> R["/results dashboard"]
+        R --> C["/advisor chat"]
+    end
+    subgraph API["FastAPI — /api/v1"]
+        MW["ProtectionMiddleware<br/>rate limits · body limit · headers"]
+        AU["Auth<br/>Supabase JWT, optional"]
+        RA["run_analysis"]
+        AD["Advisor<br/>Gemini / Qwen + tools + grounding"]
+        RP["Repository<br/>Supabase (RLS) or in-memory (dev)"]
+    end
+    subgraph Engines
+        L["catalog<br/>location, DISCO, climate zone"]
+        CO["consumption<br/>12-month profile"]
+        B["bill<br/>NEPRA tariff + charges"]
+        S["solar<br/>baseline or XGBoost"]
+        RE["recommendation + finance<br/>hourly simulation, NPV, IRR, loan"]
+    end
+    W -- "POST /analysis" --> MW --> AU --> RA
+    C -- "POST /advisor/chat/stream (SSE)" --> MW
+    MW --> AD
+    RA --> L --> CO --> B --> S --> RE
+    AD -- "what-if tools" --> RE
+    RA --> RP
+    AD --> RP
+    RP -.-> DB[("Supabase Postgres")]
 ```
 
 ## Request flow for one analysis
@@ -40,6 +50,23 @@ Supabase Postgres (optional): energy_profiles, analyses, chat_sessions, chat_mes
    If the user is signed in, it is saved (the request and the full result as JSON).
 
 ## Advisor
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant A as Advisor
+    participant P as Gemini / Qwen
+    participant E as Engines
+    U->>A: question + advisor_context
+    A->>P: prompt with the user's numbers and tools
+    P-->>A: tool call (e.g. simulate_solar_system 3 kW)
+    A->>E: run the engine
+    E-->>A: real result
+    A->>P: tool result
+    P-->>U: streamed tokens
+    A->>A: check every number against context + tool results
+    A-->>U: done (replace = true if a number couldn't be confirmed)
+```
 
 - The provider (Gemini first, Qwen as an alternative) gets the user's numbers and two
   tools — `simulate_solar_system` and `estimate_bill` — that call the same engines, so

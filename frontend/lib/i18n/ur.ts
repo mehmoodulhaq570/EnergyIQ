@@ -241,6 +241,7 @@ export const ur: Dictionary = {
       "کیا نیٹ میٹرنگ میرے لیے فائدہ مند ہے؟",
     ],
     provider: "{provider} نے جواب دیا",
+    builtIn: "EnergyIQ کا اپنا مشیر",
     replaced: "AI کا جواب بدل دیا گیا کیونکہ اس میں ایسے اعداد تھے جن کی EnergyIQ تصدیق نہ کر سکا۔",
     tools: "EnergyIQ کا حساب دوبارہ چلایا",
   },

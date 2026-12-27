@@ -1,3 +1,5 @@
+[EnergyIQ](../README.md) › [Docs](README.md) › Deployment
+
 # Deploying to Alibaba Cloud
 
 This puts EnergyIQ on one ECS server behind Nginx with a free Let's Encrypt certificate.

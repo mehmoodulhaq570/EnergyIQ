@@ -26,6 +26,8 @@ test("analysis → dashboard → advisor", async ({ page }) => {
   await expect(page).toHaveURL(/\/results\//);
   await expect(page.getByRole("heading", { name: "Recommended system" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Your bill, line by line" })).toBeVisible();
+  // Nothing on the dashboard may make the page wider than the screen (it would scroll sideways on phones).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: "Show as table" }).first().click();
   await expect(page.getByRole("table").first()).toBeVisible();
 

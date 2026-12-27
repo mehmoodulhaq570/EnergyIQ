@@ -1,3 +1,5 @@
+[EnergyIQ](../README.md) › [Docs](README.md) › Demo script
+
 # Demo script (about 5 minutes)
 
 Start the stack (`docker compose -f docker/docker-compose.yml up --build`, or the two dev

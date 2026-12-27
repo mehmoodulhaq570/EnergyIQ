@@ -1,4 +1,10 @@
-# EnergyIQ AI — Full Build Plan
+[EnergyIQ](../README.md) › [Docs](README.md) › Original build plan
+
+# EnergyIQ — Original build plan
+
+> **Historical record.** This is the plan the project was built from (milestones M1–M10, all
+> delivered). It describes the repository as it was before the rebuild. For current status
+> see [roadmap.md](roadmap.md); for how the system works see [architecture.md](architecture.md).
 
 Predict. Optimize. Save.
 
