@@ -1,6 +1,6 @@
 """Write the API schema the frontend types are generated from.
 
-    python backend/scripts/export_openapi.py   # then: cd frontend && npm run gen:api
+python backend/scripts/export_openapi.py   # then: cd frontend && npm run gen:api
 """
 
 import json

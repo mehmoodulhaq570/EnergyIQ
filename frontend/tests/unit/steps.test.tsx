@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { describe, expect, it } from "vitest";
 
 import { LocationStep, PropertyStep, SolarStep, UsageStep } from "@/components/wizard/steps";
@@ -12,7 +12,9 @@ let latest: WizardState = initialState;
 
 function Harness({ step, start = initialState }: { step: "location" | "property" | "usage" | "solar"; start?: WizardState }) {
   const [state, setState] = useState(start);
-  latest = state;
+  useEffect(() => {
+    latest = state;
+  }, [state]);
   const props = { state, update: (p: Partial<WizardState>) => setState((s) => ({ ...s, ...p })), error: null };
   if (step === "location")
     return (
