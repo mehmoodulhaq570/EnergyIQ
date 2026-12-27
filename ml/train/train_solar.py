@@ -131,6 +131,12 @@ def main() -> None:
     parser.add_argument(
         "--synthetic", action="store_true", help="Generate invented data and train on it (testing only)"
     )
+    parser.add_argument(
+        "--min-calibrated-cities",
+        type=int,
+        default=10,
+        help="Refuse to train unless at least this many cities have a PVGIS reference",
+    )
     args = parser.parse_args()
 
     if args.synthetic:
@@ -148,6 +154,14 @@ def main() -> None:
         table = pd.read_csv(args.table)
 
     synthetic = bool(args.synthetic or table.get("synthetic", pd.Series([False])).any())
+    if not synthetic:
+        calibrated = int(table.loc[table["pvgis"].notna(), "city"].nunique()) if "pvgis" in table else 0
+        if calibrated < args.min_calibrated_cities:
+            raise SystemExit(
+                f"Only {calibrated} cities have a PVGIS reference (need {args.min_calibrated_cities}). "
+                "Without it the model only copies the uncalibrated physics and can't be evaluated. "
+                "Rerun ml/data/fetch_pvgis.py when PVGIS is reachable, then build_features.py."
+            )
     report = train(table, args.out, synthetic)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     name = "solar_training_synthetic.json" if synthetic else "solar_training.json"

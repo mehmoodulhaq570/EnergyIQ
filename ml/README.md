@@ -33,6 +33,11 @@ python ml/train/train_solar.py
 python ml/evaluate/evaluate_solar.py
 ```
 
+Training refuses to run unless at least 10 cities have a PVGIS reference
+(`--min-calibrated-cities`): without PVGIS the model would only copy the uncalibrated physics
+and the evaluation would have nothing to compare against. PVGIS sometimes redirects to a
+"temporary unavailability" page; wait and rerun `fetch_pvgis.py`; it skips cities it already saved.
+
 Then commit `ml/reports/` and either commit the model file (remove its line from
 `.gitignore`) or copy it into `ml/models/` on the server. Restart the backend; `/api/v1/health`
 shows the model version.
